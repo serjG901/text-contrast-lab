@@ -1,0 +1,101 @@
+.tcl-palette-export__artifact {
+  display: grid;
+  gap: var(--field-group-gap, 1rem);
+
+  min-inline-size: 0;
+}
+
+.tcl-palette-export__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: var(--control-group-gap, 0.75rem);
+}
+
+.tcl-palette-export__feedback {
+  display: flex;
+  align-items: baseline;
+
+  inline-size: fit-content;
+  max-inline-size: 100%;
+
+  min-block-size: var(--feedback-reserved-size, 2.5rem);
+
+  gap: var(--space-2, 0.5rem);
+  margin: 0;
+
+  padding: var(--feedback-padding, 0.5rem 0.75rem);
+
+  font-size: var(--font-size-small, 0.8125rem);
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+.tcl-palette-export__feedback > :last-child {
+  min-inline-size: 0;
+}
+
+.tcl-palette-export__feedback > .tcl-status__marker {
+  margin-inline-end: 0;
+}
+
+.tcl-palette-export__feedback[data-kind="success"] {
+  background: var(--feedback-success-background);
+  color: var(--feedback-success-text);
+}
+
+.tcl-palette-export__feedback[data-kind="warning"] {
+  background: var(--feedback-warning-background);
+  color: var(--feedback-warning-text);
+}
+
+.tcl-palette-export__feedback[data-kind="error"] {
+  color: var(--status-error-text);
+}
+
+.tcl-palette-export__code {
+  max-block-size: var(--code-max-size, 32rem);
+  min-inline-size: 0;
+
+  margin: 0;
+  padding: var(--code-padding, 1rem);
+
+  overflow: auto;
+
+  background: var(--surface-code);
+  color: var(--text-primary);
+
+  font-family: var(--font-family-mono, monospace);
+  font-size: var(--font-size-code, 0.75rem);
+  line-height: 1.7;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+
+.tcl-palette-export__example {
+  min-inline-size: 0;
+}
+
+.tcl-palette-export__example > summary {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.tcl-palette-export__example[open] > summary {
+  margin-block-end: var(--field-group-gap, 1rem);
+}
+
+.tcl-palette-export__artifact [hidden] {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  .tcl-palette-export__feedback[data-kind] {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}

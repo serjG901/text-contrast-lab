@@ -1,0 +1,119 @@
+tcl-experiment-comparison {
+  display: block;
+}
+
+.tcl-experiment-comparison__scroll {
+  overflow: auto;
+  overscroll-behavior-inline: contain;
+
+  padding: var(--comparison-viewport-padding, 1rem);
+}
+
+.tcl-experiment-comparison__content {
+  --experiment-columns: repeat(
+    var(--experiment-column-count, 2),
+    var(--experiment-column-size, 320px)
+  );
+
+  inline-size: max-content;
+  min-inline-size: 100%;
+}
+
+.tcl-experiment-comparison__headings,
+.tcl-experiment-comparison__scenes,
+.tcl-experiment-comparison__information-row {
+  display: grid;
+  grid-template-columns: var(--experiment-columns);
+
+  gap: var(--comparison-column-gap, 1rem);
+  justify-content: center;
+}
+
+.tcl-experiment-comparison__headings {
+  padding-block-end: var(--comparison-heading-gap, 1rem);
+}
+
+.tcl-experiment-comparison__heading {
+  min-inline-size: 0;
+  margin: 0;
+
+  padding: var(--comparison-heading-padding, 0.75rem);
+
+  background: var(--surface-panel);
+  color: var(--text-primary);
+
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.tcl-experiment-comparison__scenes {
+  align-items: stretch;
+}
+
+.tcl-experiment-comparison__information-row {
+  padding-block-start: var(--comparison-information-gap, 0.75rem);
+}
+
+.tcl-experiment-comparison__information {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 0.35rem;
+  min-inline-size: 0;
+
+  padding: var(--comparison-information-padding, 0.75rem);
+
+  background: var(--surface-panel);
+  color: var(--text-primary);
+
+  font-size: var(--font-size-small, 0.8125rem);
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+
+  overflow-wrap: anywhere;
+}
+
+.tcl-experiment-comparison__color {
+  display: block;
+
+  max-inline-size: 100%;
+
+  font-family: var(--font-family-mono, monospace);
+  font-size: inherit;
+
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.tcl-experiment-comparison__metric[data-below="true"],
+.tcl-experiment-comparison__error {
+  color: var(--text-error);
+}
+
+.tcl-experiment-comparison__policy {
+  color: var(--text-secondary);
+}
+
+.tcl-experiment-comparison__error {
+  margin: 0;
+}
+
+.tcl-experiment-comparison__summary {
+  margin: var(--comparison-summary-gap, 0.75rem)
+    var(--comparison-viewport-padding, 1rem) 0;
+
+  color: var(--text-secondary);
+
+  font-size: var(--font-size-small, 0.8125rem);
+  line-height: 1.6;
+  text-align: center;
+}
+
+@media (forced-colors: active) {
+  .tcl-experiment-comparison__heading,
+  .tcl-experiment-comparison__information {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}

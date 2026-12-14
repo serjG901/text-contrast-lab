@@ -1,0 +1,66 @@
+.tcl-palette-dynamic-export {
+  display: grid;
+  gap: var(--field-group-gap, 1rem);
+
+  min-inline-size: 0;
+}
+
+.tcl-palette-dynamic-export > p {
+  margin-block: 0;
+}
+
+.tcl-palette-dynamic-export__fallback {
+  min-inline-size: 0;
+}
+
+.tcl-palette-dynamic-export__fallback > p {
+  margin-block: var(--field-gap, 0.5rem) 0;
+}
+
+.tcl-palette-dynamic-export__warning {
+  padding: var(--notice-padding, 0.75rem 1rem);
+
+  background: var(--notice-background);
+  color: var(--notice-text);
+
+  font-size: var(--font-size-small, 0.8125rem);
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+.tcl-palette-dynamic-export__status {
+  min-block-size: 1.6em;
+
+  font-size: var(--font-size-small, 0.8125rem);
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+/*
+ * Empty status regions stay connected for announcements,
+ * without adding permanent blank grid rows.
+ */
+.tcl-palette-dynamic-export__status:not([data-status-tone]) {
+  position: absolute;
+
+  inline-size: 1px;
+  block-size: 1px;
+
+  overflow: hidden;
+  clip-path: inset(50%);
+
+  white-space: nowrap;
+}
+
+.tcl-palette-dynamic-export [hidden] {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  .tcl-palette-dynamic-export__warning {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}

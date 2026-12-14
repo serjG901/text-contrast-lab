@@ -1,0 +1,46 @@
+tcl-text-editor {
+  display: block;
+}
+
+.tcl-text-editor__details {
+  min-inline-size: 0;
+}
+
+.tcl-text-editor__details > summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.tcl-text-editor__details > .field {
+  margin-block-start: var(--settings-group-gap, 1.5rem);
+}
+
+.tcl-text-editor__details > .fields {
+  margin-block-start: var(--settings-group-gap, 1.5rem);
+}
+
+.tcl-text-editor__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: var(--control-group-gap, 0.75rem);
+  margin-block-start: var(--field-gap, 0.5rem);
+}
+
+.tcl-text-editor__actions output {
+  font-variant-numeric: tabular-nums;
+}
+
+.tcl-text-editor__details textarea {
+  inline-size: 100%;
+  resize: vertical;
+}
+
+.tcl-text-editor__error {
+  margin-block-end: 0;
+
+  color: var(--text-error);
+  font-size: var(--font-size-small, 0.8125rem);
+  line-height: 1.6;
+}

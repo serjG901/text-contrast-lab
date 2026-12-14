@@ -1,0 +1,247 @@
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  font-family: var(--font-family-ui);
+  background: var(--surface-page);
+  color: var(--text-primary);
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+p {
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  margin: 0;
+
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+h2 {
+  margin: 0 0 var(--panel-heading-gap);
+
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+h3 {
+  line-height: 1.4;
+}
+
+p {
+  line-height: 1.65;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.button,
+input:not([type="checkbox"]):not([type="range"]),
+select,
+textarea {
+  min-block-size: var(--control-min-size);
+  max-inline-size: 100%;
+
+  padding: var(--control-padding-block) var(--control-padding-inline);
+
+  border: 1px solid var(--control-border);
+  border-radius: var(--control-radius);
+
+  background: var(--surface-field);
+  color: var(--text-primary);
+}
+
+.button {
+  inline-size: fit-content;
+
+  background: var(--surface-button);
+
+  font-weight: 600;
+  line-height: 1.4;
+
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .button:hover:not(:disabled) {
+    background: var(--surface-button-hover);
+  }
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+input[type="number"] {
+  inline-size: 7.5rem;
+}
+
+input[type="text"] {
+  inline-size: 15rem;
+}
+
+input[type="color"] {
+  inline-size: 4rem;
+  padding: var(--space-1);
+}
+
+input[type="checkbox"] {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  margin: 0;
+}
+
+input[type="range"] {
+  min-block-size: var(--control-min-size);
+}
+
+textarea {
+  display: block;
+  inline-size: 100%;
+
+  resize: vertical;
+  line-height: 1.5;
+}
+
+select {
+  min-inline-size: 0;
+}
+
+code,
+pre {
+  font-family: var(--font-family-mono);
+}
+
+code {
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+summary {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
+}
+
+/*
+ * Invalidity is defined by application validation,
+ * not native :invalid and stepMismatch.
+ */
+input[aria-invalid="true"]:not([type="checkbox"]):not([type="range"]),
+select[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: var(--text-error);
+}
+
+.field {
+  display: grid;
+  align-content: start;
+
+  gap: var(--field-gap);
+
+  min-inline-size: 0;
+  font-size: 0.875rem;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+
+  gap: var(--space-2);
+
+  min-block-size: var(--control-min-size);
+  font-size: 0.875rem;
+}
+
+.fields,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: var(--control-group-gap);
+}
+
+.fields {
+  align-items: flex-end;
+}
+
+.actions {
+  align-items: center;
+}
+
+.hint {
+  color: var(--text-secondary);
+
+  font-size: var(--font-size-small);
+  line-height: 1.65;
+}
+
+.notice {
+  margin-block: var(--space-3);
+  padding: var(--notice-padding);
+
+  background: var(--notice-background);
+  color: var(--notice-text);
+
+  font-size: var(--font-size-small);
+  line-height: 1.65;
+}
+
+.notice--error {
+  color: var(--text-error);
+  background: var(--surface-panel);
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 100;
+
+  inset-block-start: var(--space-3);
+  inset-inline-start: var(--space-3);
+
+  padding: var(--space-3);
+
+  background: var(--surface-panel);
+  color: var(--text-primary);
+
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+@media (forced-colors: active) {
+  .settings-panel,
+  .notice,
+  .incoming-session {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}

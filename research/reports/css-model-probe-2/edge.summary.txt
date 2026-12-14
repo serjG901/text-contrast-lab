@@ -1,0 +1,3008 @@
+{
+  "reportVersion": 2,
+  "suiteVersion": "css-model-probe-2",
+  "fixturesVersion": 1,
+  "createdAt": "2026-12-11T14:08:06.219Z",
+  "environment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "devicePixelRatio": 1,
+    "forcedColors": false
+  },
+  "policy": {
+    "boundaryTolerance": 0.000001,
+    "expectedRule": "S < T => white; S >= T => black",
+    "classification": "computed serialized channels; no Canvas"
+  },
+  "models": [
+    {
+      "id": "original",
+      "name": "Исходная · γ = 1",
+      "weights": [
+        1,
+        1.6,
+        0.4
+      ],
+      "threshold": 0.5,
+      "exponent": 1
+    },
+    {
+      "id": "power",
+      "name": "Исходная · γ = 2.4",
+      "weights": [
+        1,
+        1.6,
+        0.4
+      ],
+      "threshold": 0.5,
+      "exponent": 2.4
+    },
+    {
+      "id": "threshold-zero",
+      "name": "Порог 0",
+      "weights": [
+        1,
+        1.6,
+        0.4
+      ],
+      "threshold": 0,
+      "exponent": 1
+    },
+    {
+      "id": "threshold-one",
+      "name": "Порог 1",
+      "weights": [
+        1,
+        1.6,
+        0.4
+      ],
+      "threshold": 1,
+      "exponent": 1
+    },
+    {
+      "id": "single-channel",
+      "name": "Только R · γ = 0.2",
+      "weights": [
+        1,
+        0,
+        0
+      ],
+      "threshold": 0.5,
+      "exponent": 0.2
+    },
+    {
+      "id": "high-power",
+      "name": "Равные веса · γ = 5",
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "threshold": 0.5,
+      "exponent": 5
+    }
+  ],
+  "controls": [
+    {
+      "id": "missing-variable",
+      "color": "var(--missing-color)",
+      "expected": null,
+      "actual": {
+        "status": "non-binary",
+        "serialized": "rgb(18, 52, 86)",
+        "channels": [
+          0.07058823529411765,
+          0.20392156862745098,
+          0.33725490196078434
+        ],
+        "alpha": 1,
+        "ink": null
+      },
+      "passed": true
+    },
+    {
+      "id": "invalid-channel",
+      "color": "color(from red srgb calc(y) 0 0)",
+      "expected": null,
+      "actual": {
+        "status": "non-binary",
+        "serialized": "rgb(18, 52, 86)",
+        "channels": [
+          0.07058823529411765,
+          0.20392156862745098,
+          0.33725490196078434
+        ],
+        "alpha": 1,
+        "ink": null
+      },
+      "passed": true
+    },
+    {
+      "id": "known-black",
+      "color": "color(srgb 0 0 0)",
+      "expected": "black",
+      "actual": {
+        "status": "binary",
+        "serialized": "color(srgb 0 0 0)",
+        "channels": [
+          0,
+          0,
+          0
+        ],
+        "alpha": 1,
+        "ink": "black"
+      },
+      "passed": true
+    },
+    {
+      "id": "known-white",
+      "color": "color(srgb 1 1 1)",
+      "expected": "white",
+      "actual": {
+        "status": "binary",
+        "serialized": "color(srgb 1 1 1)",
+        "channels": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 1,
+        "ink": "white"
+      },
+      "passed": true
+    },
+    {
+      "id": "near-white-not-white",
+      "color": "color(srgb 0.999 0.999 0.999)",
+      "expected": null,
+      "actual": {
+        "status": "non-binary",
+        "serialized": "color(srgb 0.999 0.999 0.999)",
+        "channels": [
+          0.999,
+          0.999,
+          0.999
+        ],
+        "alpha": 1,
+        "ink": null
+      },
+      "passed": true
+    },
+    {
+      "id": "simple-function",
+      "color": "--tcl-v2-control()",
+      "expected": "white",
+      "actual": {
+        "status": "binary",
+        "serialized": "rgb(255, 255, 255)",
+        "channels": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 1,
+        "ink": "white"
+      },
+      "passed": true
+    }
+  ],
+  "results": [
+    {
+      "modelId": "original",
+      "groupId": "standard",
+      "variantId": "direct-down",
+      "expressionSyntaxAccepted": true,
+      "total": 780,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 780
+    },
+    {
+      "modelId": "original",
+      "groupId": "standard",
+      "variantId": "direct-up",
+      "expressionSyntaxAccepted": true,
+      "total": 780,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 780
+    },
+    {
+      "modelId": "original",
+      "groupId": "standard",
+      "variantId": "channel-down",
+      "expressionSyntaxAccepted": true,
+      "total": 780,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 780
+    },
+    {
+      "modelId": "original",
+      "groupId": "standard",
+      "variantId": "channel-up",
+      "expressionSyntaxAccepted": true,
+      "total": 780,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 780
+    },
+    {
+      "modelId": "original",
+      "groupId": "standard",
+      "variantId": "score-down",
+      "expressionSyntaxAccepted": true,
+      "total": 780,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 780
+    },
+    {
+      "modelId": "original",
+      "groupId": "standard",
+      "variantId": "score-up",
+      "expressionSyntaxAccepted": true,
+      "total": 780,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 780
+    },
+    {
+      "modelId": "original",
+      "groupId": "standard",
+      "variantId": "function-up",
+      "expressionSyntaxAccepted": true,
+      "total": 780,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 780
+    },
+    {
+      "modelId": "original",
+      "groupId": "boundary",
+      "variantId": "direct-down",
+      "expressionSyntaxAccepted": true,
+      "total": 13,
+      "invalid": 0,
+      "mismatches": 3,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 2,
+      "examples": [
+        {
+          "index": 3,
+          "input": [
+            127.4999999745,
+            127.4999999745,
+            127.4999999745
+          ],
+          "jsScore": 0.4999999999,
+          "thresholdDistance": 1.000000082740371e-10,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        },
+        {
+          "index": 9,
+          "input": [
+            169.18624031706713,
+            102.96769667014222,
+            121.41351052676328
+          ],
+          "jsScore": 0.4999999466666667,
+          "thresholdDistance": 5.333333330526102e-8,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        },
+        {
+          "index": 11,
+          "input": [
+            12.97229592106305,
+            204.41086564896978,
+            106.17579760146327
+          ],
+          "jsScore": 0.5,
+          "thresholdDistance": 0,
+          "jsInk": "black",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        },
+        {
+          "index": 12,
+          "input": [
+            1.416701670968905,
+            181.16030467999144,
+            228.066925102612
+          ],
+          "jsScore": 0.4999999466666667,
+          "thresholdDistance": 5.333333330526102e-8,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        }
+      ],
+      "omittedSampleCount": 13
+    },
+    {
+      "modelId": "original",
+      "groupId": "boundary",
+      "variantId": "direct-up",
+      "expressionSyntaxAccepted": true,
+      "total": 13,
+      "invalid": 0,
+      "mismatches": 3,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [
+        {
+          "index": 3,
+          "input": [
+            127.4999999745,
+            127.4999999745,
+            127.4999999745
+          ],
+          "jsScore": 0.4999999999,
+          "thresholdDistance": 1.000000082740371e-10,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        },
+        {
+          "index": 11,
+          "input": [
+            12.97229592106305,
+            204.41086564896978,
+            106.17579760146327
+          ],
+          "jsScore": 0.5,
+          "thresholdDistance": 0,
+          "jsInk": "black",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 1 1 1)",
+            "channels": [
+              1,
+              1,
+              1
+            ],
+            "alpha": 1,
+            "ink": "white"
+          }
+        },
+        {
+          "index": 12,
+          "input": [
+            1.416701670968905,
+            181.16030467999144,
+            228.066925102612
+          ],
+          "jsScore": 0.4999999466666667,
+          "thresholdDistance": 5.333333330526102e-8,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        }
+      ],
+      "omittedSampleCount": 13
+    },
+    {
+      "modelId": "original",
+      "groupId": "boundary",
+      "variantId": "channel-down",
+      "expressionSyntaxAccepted": true,
+      "total": 13,
+      "invalid": 0,
+      "mismatches": 3,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 2,
+      "examples": [
+        {
+          "index": 3,
+          "input": [
+            127.4999999745,
+            127.4999999745,
+            127.4999999745
+          ],
+          "jsScore": 0.4999999999,
+          "thresholdDistance": 1.000000082740371e-10,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        },
+        {
+          "index": 9,
+          "input": [
+            169.18624031706713,
+            102.96769667014222,
+            121.41351052676328
+          ],
+          "jsScore": 0.4999999466666667,
+          "thresholdDistance": 5.333333330526102e-8,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        },
+        {
+          "index": 11,
+          "input": [
+            12.97229592106305,
+            204.41086564896978,
+            106.17579760146327
+          ],
+          "jsScore": 0.5,
+          "thresholdDistance": 0,
+          "jsInk": "black",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        },
+        {
+          "index": 12,
+          "input": [
+            1.416701670968905,
+            181.16030467999144,
+            228.066925102612
+          ],
+          "jsScore": 0.4999999466666667,
+          "thresholdDistance": 5.333333330526102e-8,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        }
+      ],
+      "omittedSampleCount": 13
+    },
+    {
+      "modelId": "original",
+      "groupId": "boundary",
+      "variantId": "channel-up",
+      "expressionSyntaxAccepted": true,
+      "total": 13,
+      "invalid": 0,
+      "mismatches": 3,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [
+        {
+          "index": 3,
+          "input": [
+            127.4999999745,
+            127.4999999745,
+            127.4999999745
+          ],
+          "jsScore": 0.4999999999,
+          "thresholdDistance": 1.000000082740371e-10,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        },
+        {
+          "index": 11,
+          "input": [
+            12.97229592106305,
+            204.41086564896978,
+            106.17579760146327
+          ],
+          "jsScore": 0.5,
+          "thresholdDistance": 0,
+          "jsInk": "black",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 1 1 1)",
+            "channels": [
+              1,
+              1,
+              1
+            ],
+            "alpha": 1,
+            "ink": "white"
+          }
+        },
+        {
+          "index": 12,
+          "input": [
+            1.416701670968905,
+            181.16030467999144,
+            228.066925102612
+          ],
+          "jsScore": 0.4999999466666667,
+          "thresholdDistance": 5.333333330526102e-8,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        }
+      ],
+      "omittedSampleCount": 13
+    },
+    {
+      "modelId": "original",
+      "groupId": "boundary",
+      "variantId": "score-down",
+      "expressionSyntaxAccepted": true,
+      "total": 13,
+      "invalid": 0,
+      "mismatches": 3,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 2,
+      "examples": [
+        {
+          "index": 3,
+          "input": [
+            127.4999999745,
+            127.4999999745,
+            127.4999999745
+          ],
+          "jsScore": 0.4999999999,
+          "thresholdDistance": 1.000000082740371e-10,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        },
+        {
+          "index": 9,
+          "input": [
+            169.18624031706713,
+            102.96769667014222,
+            121.41351052676328
+          ],
+          "jsScore": 0.4999999466666667,
+          "thresholdDistance": 5.333333330526102e-8,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        },
+        {
+          "index": 11,
+          "input": [
+            12.97229592106305,
+            204.41086564896978,
+            106.17579760146327
+          ],
+          "jsScore": 0.5,
+          "thresholdDistance": 0,
+          "jsInk": "black",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        },
+        {
+          "index": 12,
+          "input": [
+            1.416701670968905,
+            181.16030467999144,
+            228.066925102612
+          ],
+          "jsScore": 0.4999999466666667,
+          "thresholdDistance": 5.333333330526102e-8,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        }
+      ],
+      "omittedSampleCount": 13
+    },
+    {
+      "modelId": "original",
+      "groupId": "boundary",
+      "variantId": "score-up",
+      "expressionSyntaxAccepted": true,
+      "total": 13,
+      "invalid": 0,
+      "mismatches": 3,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [
+        {
+          "index": 3,
+          "input": [
+            127.4999999745,
+            127.4999999745,
+            127.4999999745
+          ],
+          "jsScore": 0.4999999999,
+          "thresholdDistance": 1.000000082740371e-10,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        },
+        {
+          "index": 11,
+          "input": [
+            12.97229592106305,
+            204.41086564896978,
+            106.17579760146327
+          ],
+          "jsScore": 0.5,
+          "thresholdDistance": 0,
+          "jsInk": "black",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 1 1 1)",
+            "channels": [
+              1,
+              1,
+              1
+            ],
+            "alpha": 1,
+            "ink": "white"
+          }
+        },
+        {
+          "index": 12,
+          "input": [
+            1.416701670968905,
+            181.16030467999144,
+            228.066925102612
+          ],
+          "jsScore": 0.4999999466666667,
+          "thresholdDistance": 5.333333330526102e-8,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        }
+      ],
+      "omittedSampleCount": 13
+    },
+    {
+      "modelId": "original",
+      "groupId": "boundary",
+      "variantId": "function-up",
+      "expressionSyntaxAccepted": true,
+      "total": 13,
+      "invalid": 0,
+      "mismatches": 3,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [
+        {
+          "index": 3,
+          "input": [
+            127.4999999745,
+            127.4999999745,
+            127.4999999745
+          ],
+          "jsScore": 0.4999999999,
+          "thresholdDistance": 1.000000082740371e-10,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        },
+        {
+          "index": 11,
+          "input": [
+            12.97229592106305,
+            204.41086564896978,
+            106.17579760146327
+          ],
+          "jsScore": 0.5,
+          "thresholdDistance": 0,
+          "jsInk": "black",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 1 1 1)",
+            "channels": [
+              1,
+              1,
+              1
+            ],
+            "alpha": 1,
+            "ink": "white"
+          }
+        },
+        {
+          "index": 12,
+          "input": [
+            1.416701670968905,
+            181.16030467999144,
+            228.066925102612
+          ],
+          "jsScore": 0.4999999466666667,
+          "thresholdDistance": 5.333333330526102e-8,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        }
+      ],
+      "omittedSampleCount": 13
+    },
+    {
+      "modelId": "power",
+      "groupId": "standard",
+      "variantId": "direct-down",
+      "expressionSyntaxAccepted": true,
+      "total": 780,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 780
+    },
+    {
+      "modelId": "power",
+      "groupId": "standard",
+      "variantId": "direct-up",
+      "expressionSyntaxAccepted": true,
+      "total": 780,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 780
+    },
+    {
+      "modelId": "power",
+      "groupId": "standard",
+      "variantId": "channel-down",
+      "expressionSyntaxAccepted": true,
+      "total": 780,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 780
+    },
+    {
+      "modelId": "power",
+      "groupId": "standard",
+      "variantId": "channel-up",
+      "expressionSyntaxAccepted": true,
+      "total": 780,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 780
+    },
+    {
+      "modelId": "power",
+      "groupId": "standard",
+      "variantId": "score-down",
+      "expressionSyntaxAccepted": true,
+      "total": 780,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 780
+    },
+    {
+      "modelId": "power",
+      "groupId": "standard",
+      "variantId": "score-up",
+      "expressionSyntaxAccepted": true,
+      "total": 780,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 780
+    },
+    {
+      "modelId": "power",
+      "groupId": "standard",
+      "variantId": "function-up",
+      "expressionSyntaxAccepted": true,
+      "total": 780,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 780
+    },
+    {
+      "modelId": "power",
+      "groupId": "boundary",
+      "variantId": "direct-down",
+      "expressionSyntaxAccepted": true,
+      "total": 9,
+      "invalid": 0,
+      "mismatches": 2,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 1,
+      "examples": [
+        {
+          "index": 2,
+          "input": [
+            191.0341522762769,
+            191.0341522762769,
+            191.0341522762769
+          ],
+          "jsScore": 0.49999999983981924,
+          "thresholdDistance": 1.6018075754686834e-10,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        },
+        {
+          "index": 7,
+          "input": [
+            169.18624031706713,
+            214.7182579034201,
+            121.41351052676328
+          ],
+          "jsScore": 0.49999999999999994,
+          "thresholdDistance": 5.551115123125783e-17,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        },
+        {
+          "index": 8,
+          "input": [
+            223.8068937161006,
+            163.53940120739972,
+            197.9822274763137
+          ],
+          "jsScore": 0.5,
+          "thresholdDistance": 0,
+          "jsInk": "black",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        }
+      ],
+      "omittedSampleCount": 9
+    },
+    {
+      "modelId": "power",
+      "groupId": "boundary",
+      "variantId": "direct-up",
+      "expressionSyntaxAccepted": true,
+      "total": 9,
+      "invalid": 0,
+      "mismatches": 3,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [
+        {
+          "index": 2,
+          "input": [
+            191.0341522762769,
+            191.0341522762769,
+            191.0341522762769
+          ],
+          "jsScore": 0.49999999983981924,
+          "thresholdDistance": 1.6018075754686834e-10,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        },
+        {
+          "index": 7,
+          "input": [
+            169.18624031706713,
+            214.7182579034201,
+            121.41351052676328
+          ],
+          "jsScore": 0.49999999999999994,
+          "thresholdDistance": 5.551115123125783e-17,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        },
+        {
+          "index": 8,
+          "input": [
+            223.8068937161006,
+            163.53940120739972,
+            197.9822274763137
+          ],
+          "jsScore": 0.5,
+          "thresholdDistance": 0,
+          "jsInk": "black",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 1 1 1)",
+            "channels": [
+              1,
+              1,
+              1
+            ],
+            "alpha": 1,
+            "ink": "white"
+          }
+        }
+      ],
+      "omittedSampleCount": 9
+    },
+    {
+      "modelId": "power",
+      "groupId": "boundary",
+      "variantId": "channel-down",
+      "expressionSyntaxAccepted": true,
+      "total": 9,
+      "invalid": 0,
+      "mismatches": 2,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 1,
+      "examples": [
+        {
+          "index": 2,
+          "input": [
+            191.0341522762769,
+            191.0341522762769,
+            191.0341522762769
+          ],
+          "jsScore": 0.49999999983981924,
+          "thresholdDistance": 1.6018075754686834e-10,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        },
+        {
+          "index": 7,
+          "input": [
+            169.18624031706713,
+            214.7182579034201,
+            121.41351052676328
+          ],
+          "jsScore": 0.49999999999999994,
+          "thresholdDistance": 5.551115123125783e-17,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        },
+        {
+          "index": 8,
+          "input": [
+            223.8068937161006,
+            163.53940120739972,
+            197.9822274763137
+          ],
+          "jsScore": 0.5,
+          "thresholdDistance": 0,
+          "jsInk": "black",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        }
+      ],
+      "omittedSampleCount": 9
+    },
+    {
+      "modelId": "power",
+      "groupId": "boundary",
+      "variantId": "channel-up",
+      "expressionSyntaxAccepted": true,
+      "total": 9,
+      "invalid": 0,
+      "mismatches": 3,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [
+        {
+          "index": 2,
+          "input": [
+            191.0341522762769,
+            191.0341522762769,
+            191.0341522762769
+          ],
+          "jsScore": 0.49999999983981924,
+          "thresholdDistance": 1.6018075754686834e-10,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        },
+        {
+          "index": 7,
+          "input": [
+            169.18624031706713,
+            214.7182579034201,
+            121.41351052676328
+          ],
+          "jsScore": 0.49999999999999994,
+          "thresholdDistance": 5.551115123125783e-17,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        },
+        {
+          "index": 8,
+          "input": [
+            223.8068937161006,
+            163.53940120739972,
+            197.9822274763137
+          ],
+          "jsScore": 0.5,
+          "thresholdDistance": 0,
+          "jsInk": "black",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 1 1 1)",
+            "channels": [
+              1,
+              1,
+              1
+            ],
+            "alpha": 1,
+            "ink": "white"
+          }
+        }
+      ],
+      "omittedSampleCount": 9
+    },
+    {
+      "modelId": "power",
+      "groupId": "boundary",
+      "variantId": "score-down",
+      "expressionSyntaxAccepted": true,
+      "total": 9,
+      "invalid": 0,
+      "mismatches": 2,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 1,
+      "examples": [
+        {
+          "index": 2,
+          "input": [
+            191.0341522762769,
+            191.0341522762769,
+            191.0341522762769
+          ],
+          "jsScore": 0.49999999983981924,
+          "thresholdDistance": 1.6018075754686834e-10,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        },
+        {
+          "index": 7,
+          "input": [
+            169.18624031706713,
+            214.7182579034201,
+            121.41351052676328
+          ],
+          "jsScore": 0.49999999999999994,
+          "thresholdDistance": 5.551115123125783e-17,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        },
+        {
+          "index": 8,
+          "input": [
+            223.8068937161006,
+            163.53940120739972,
+            197.9822274763137
+          ],
+          "jsScore": 0.5,
+          "thresholdDistance": 0,
+          "jsInk": "black",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        }
+      ],
+      "omittedSampleCount": 9
+    },
+    {
+      "modelId": "power",
+      "groupId": "boundary",
+      "variantId": "score-up",
+      "expressionSyntaxAccepted": true,
+      "total": 9,
+      "invalid": 0,
+      "mismatches": 3,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [
+        {
+          "index": 2,
+          "input": [
+            191.0341522762769,
+            191.0341522762769,
+            191.0341522762769
+          ],
+          "jsScore": 0.49999999983981924,
+          "thresholdDistance": 1.6018075754686834e-10,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        },
+        {
+          "index": 7,
+          "input": [
+            169.18624031706713,
+            214.7182579034201,
+            121.41351052676328
+          ],
+          "jsScore": 0.49999999999999994,
+          "thresholdDistance": 5.551115123125783e-17,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        },
+        {
+          "index": 8,
+          "input": [
+            223.8068937161006,
+            163.53940120739972,
+            197.9822274763137
+          ],
+          "jsScore": 0.5,
+          "thresholdDistance": 0,
+          "jsInk": "black",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 1 1 1)",
+            "channels": [
+              1,
+              1,
+              1
+            ],
+            "alpha": 1,
+            "ink": "white"
+          }
+        }
+      ],
+      "omittedSampleCount": 9
+    },
+    {
+      "modelId": "power",
+      "groupId": "boundary",
+      "variantId": "function-up",
+      "expressionSyntaxAccepted": true,
+      "total": 9,
+      "invalid": 0,
+      "mismatches": 3,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [
+        {
+          "index": 2,
+          "input": [
+            191.0341522762769,
+            191.0341522762769,
+            191.0341522762769
+          ],
+          "jsScore": 0.49999999983981924,
+          "thresholdDistance": 1.6018075754686834e-10,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        },
+        {
+          "index": 7,
+          "input": [
+            169.18624031706713,
+            214.7182579034201,
+            121.41351052676328
+          ],
+          "jsScore": 0.49999999999999994,
+          "thresholdDistance": 5.551115123125783e-17,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        },
+        {
+          "index": 8,
+          "input": [
+            223.8068937161006,
+            163.53940120739972,
+            197.9822274763137
+          ],
+          "jsScore": 0.5,
+          "thresholdDistance": 0,
+          "jsInk": "black",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 1 1 1)",
+            "channels": [
+              1,
+              1,
+              1
+            ],
+            "alpha": 1,
+            "ink": "white"
+          }
+        }
+      ],
+      "omittedSampleCount": 9
+    },
+    {
+      "modelId": "threshold-zero",
+      "groupId": "standard",
+      "variantId": "direct-down",
+      "expressionSyntaxAccepted": true,
+      "total": 780,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 780
+    },
+    {
+      "modelId": "threshold-zero",
+      "groupId": "standard",
+      "variantId": "direct-up",
+      "expressionSyntaxAccepted": true,
+      "total": 780,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 780
+    },
+    {
+      "modelId": "threshold-zero",
+      "groupId": "standard",
+      "variantId": "channel-down",
+      "expressionSyntaxAccepted": true,
+      "total": 780,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 780
+    },
+    {
+      "modelId": "threshold-zero",
+      "groupId": "standard",
+      "variantId": "channel-up",
+      "expressionSyntaxAccepted": true,
+      "total": 780,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 780
+    },
+    {
+      "modelId": "threshold-zero",
+      "groupId": "standard",
+      "variantId": "score-down",
+      "expressionSyntaxAccepted": true,
+      "total": 780,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 780
+    },
+    {
+      "modelId": "threshold-zero",
+      "groupId": "standard",
+      "variantId": "score-up",
+      "expressionSyntaxAccepted": true,
+      "total": 780,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 780
+    },
+    {
+      "modelId": "threshold-zero",
+      "groupId": "standard",
+      "variantId": "function-up",
+      "expressionSyntaxAccepted": true,
+      "total": 780,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 780
+    },
+    {
+      "modelId": "threshold-zero",
+      "groupId": "boundary",
+      "variantId": "direct-down",
+      "expressionSyntaxAccepted": true,
+      "total": 4,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 4
+    },
+    {
+      "modelId": "threshold-zero",
+      "groupId": "boundary",
+      "variantId": "direct-up",
+      "expressionSyntaxAccepted": true,
+      "total": 4,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 4
+    },
+    {
+      "modelId": "threshold-zero",
+      "groupId": "boundary",
+      "variantId": "channel-down",
+      "expressionSyntaxAccepted": true,
+      "total": 4,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 4
+    },
+    {
+      "modelId": "threshold-zero",
+      "groupId": "boundary",
+      "variantId": "channel-up",
+      "expressionSyntaxAccepted": true,
+      "total": 4,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 4
+    },
+    {
+      "modelId": "threshold-zero",
+      "groupId": "boundary",
+      "variantId": "score-down",
+      "expressionSyntaxAccepted": true,
+      "total": 4,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 4
+    },
+    {
+      "modelId": "threshold-zero",
+      "groupId": "boundary",
+      "variantId": "score-up",
+      "expressionSyntaxAccepted": true,
+      "total": 4,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 4
+    },
+    {
+      "modelId": "threshold-zero",
+      "groupId": "boundary",
+      "variantId": "function-up",
+      "expressionSyntaxAccepted": true,
+      "total": 4,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 4
+    },
+    {
+      "modelId": "threshold-one",
+      "groupId": "standard",
+      "variantId": "direct-down",
+      "expressionSyntaxAccepted": true,
+      "total": 780,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 780
+    },
+    {
+      "modelId": "threshold-one",
+      "groupId": "standard",
+      "variantId": "direct-up",
+      "expressionSyntaxAccepted": true,
+      "total": 780,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 780
+    },
+    {
+      "modelId": "threshold-one",
+      "groupId": "standard",
+      "variantId": "channel-down",
+      "expressionSyntaxAccepted": true,
+      "total": 780,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 780
+    },
+    {
+      "modelId": "threshold-one",
+      "groupId": "standard",
+      "variantId": "channel-up",
+      "expressionSyntaxAccepted": true,
+      "total": 780,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 780
+    },
+    {
+      "modelId": "threshold-one",
+      "groupId": "standard",
+      "variantId": "score-down",
+      "expressionSyntaxAccepted": true,
+      "total": 780,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 780
+    },
+    {
+      "modelId": "threshold-one",
+      "groupId": "standard",
+      "variantId": "score-up",
+      "expressionSyntaxAccepted": true,
+      "total": 780,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 780
+    },
+    {
+      "modelId": "threshold-one",
+      "groupId": "standard",
+      "variantId": "function-up",
+      "expressionSyntaxAccepted": true,
+      "total": 780,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 780
+    },
+    {
+      "modelId": "threshold-one",
+      "groupId": "boundary",
+      "variantId": "direct-down",
+      "expressionSyntaxAccepted": true,
+      "total": 4,
+      "invalid": 0,
+      "mismatches": 1,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [
+        {
+          "index": 2,
+          "input": [
+            254.99999997449999,
+            254.99999997449999,
+            254.99999997449999
+          ],
+          "jsScore": 0.9999999999,
+          "thresholdDistance": 1.000000082740371e-10,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        }
+      ],
+      "omittedSampleCount": 4
+    },
+    {
+      "modelId": "threshold-one",
+      "groupId": "boundary",
+      "variantId": "direct-up",
+      "expressionSyntaxAccepted": true,
+      "total": 4,
+      "invalid": 0,
+      "mismatches": 1,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [
+        {
+          "index": 2,
+          "input": [
+            254.99999997449999,
+            254.99999997449999,
+            254.99999997449999
+          ],
+          "jsScore": 0.9999999999,
+          "thresholdDistance": 1.000000082740371e-10,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        }
+      ],
+      "omittedSampleCount": 4
+    },
+    {
+      "modelId": "threshold-one",
+      "groupId": "boundary",
+      "variantId": "channel-down",
+      "expressionSyntaxAccepted": true,
+      "total": 4,
+      "invalid": 0,
+      "mismatches": 1,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [
+        {
+          "index": 2,
+          "input": [
+            254.99999997449999,
+            254.99999997449999,
+            254.99999997449999
+          ],
+          "jsScore": 0.9999999999,
+          "thresholdDistance": 1.000000082740371e-10,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        }
+      ],
+      "omittedSampleCount": 4
+    },
+    {
+      "modelId": "threshold-one",
+      "groupId": "boundary",
+      "variantId": "channel-up",
+      "expressionSyntaxAccepted": true,
+      "total": 4,
+      "invalid": 0,
+      "mismatches": 1,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [
+        {
+          "index": 2,
+          "input": [
+            254.99999997449999,
+            254.99999997449999,
+            254.99999997449999
+          ],
+          "jsScore": 0.9999999999,
+          "thresholdDistance": 1.000000082740371e-10,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        }
+      ],
+      "omittedSampleCount": 4
+    },
+    {
+      "modelId": "threshold-one",
+      "groupId": "boundary",
+      "variantId": "score-down",
+      "expressionSyntaxAccepted": true,
+      "total": 4,
+      "invalid": 0,
+      "mismatches": 1,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [
+        {
+          "index": 2,
+          "input": [
+            254.99999997449999,
+            254.99999997449999,
+            254.99999997449999
+          ],
+          "jsScore": 0.9999999999,
+          "thresholdDistance": 1.000000082740371e-10,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        }
+      ],
+      "omittedSampleCount": 4
+    },
+    {
+      "modelId": "threshold-one",
+      "groupId": "boundary",
+      "variantId": "score-up",
+      "expressionSyntaxAccepted": true,
+      "total": 4,
+      "invalid": 0,
+      "mismatches": 1,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [
+        {
+          "index": 2,
+          "input": [
+            254.99999997449999,
+            254.99999997449999,
+            254.99999997449999
+          ],
+          "jsScore": 0.9999999999,
+          "thresholdDistance": 1.000000082740371e-10,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        }
+      ],
+      "omittedSampleCount": 4
+    },
+    {
+      "modelId": "threshold-one",
+      "groupId": "boundary",
+      "variantId": "function-up",
+      "expressionSyntaxAccepted": true,
+      "total": 4,
+      "invalid": 0,
+      "mismatches": 1,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [
+        {
+          "index": 2,
+          "input": [
+            254.99999997449999,
+            254.99999997449999,
+            254.99999997449999
+          ],
+          "jsScore": 0.9999999999,
+          "thresholdDistance": 1.000000082740371e-10,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        }
+      ],
+      "omittedSampleCount": 4
+    },
+    {
+      "modelId": "single-channel",
+      "groupId": "standard",
+      "variantId": "direct-down",
+      "expressionSyntaxAccepted": true,
+      "total": 780,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 780
+    },
+    {
+      "modelId": "single-channel",
+      "groupId": "standard",
+      "variantId": "direct-up",
+      "expressionSyntaxAccepted": true,
+      "total": 780,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 780
+    },
+    {
+      "modelId": "single-channel",
+      "groupId": "standard",
+      "variantId": "channel-down",
+      "expressionSyntaxAccepted": true,
+      "total": 780,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 780
+    },
+    {
+      "modelId": "single-channel",
+      "groupId": "standard",
+      "variantId": "channel-up",
+      "expressionSyntaxAccepted": true,
+      "total": 780,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 780
+    },
+    {
+      "modelId": "single-channel",
+      "groupId": "standard",
+      "variantId": "score-down",
+      "expressionSyntaxAccepted": true,
+      "total": 780,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 780
+    },
+    {
+      "modelId": "single-channel",
+      "groupId": "standard",
+      "variantId": "score-up",
+      "expressionSyntaxAccepted": true,
+      "total": 780,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 780
+    },
+    {
+      "modelId": "single-channel",
+      "groupId": "standard",
+      "variantId": "function-up",
+      "expressionSyntaxAccepted": true,
+      "total": 780,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 780
+    },
+    {
+      "modelId": "single-channel",
+      "groupId": "boundary",
+      "variantId": "direct-down",
+      "expressionSyntaxAccepted": true,
+      "total": 7,
+      "invalid": 0,
+      "mismatches": 1,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [
+        {
+          "index": 2,
+          "input": [
+            7.9687499745,
+            0,
+            0
+          ],
+          "jsScore": 0.49999999968,
+          "thresholdDistance": 3.200000264769187e-10,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        }
+      ],
+      "omittedSampleCount": 7
+    },
+    {
+      "modelId": "single-channel",
+      "groupId": "boundary",
+      "variantId": "direct-up",
+      "expressionSyntaxAccepted": true,
+      "total": 7,
+      "invalid": 0,
+      "mismatches": 1,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [
+        {
+          "index": 2,
+          "input": [
+            7.9687499745,
+            0,
+            0
+          ],
+          "jsScore": 0.49999999968,
+          "thresholdDistance": 3.200000264769187e-10,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        }
+      ],
+      "omittedSampleCount": 7
+    },
+    {
+      "modelId": "single-channel",
+      "groupId": "boundary",
+      "variantId": "channel-down",
+      "expressionSyntaxAccepted": true,
+      "total": 7,
+      "invalid": 0,
+      "mismatches": 1,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [
+        {
+          "index": 2,
+          "input": [
+            7.9687499745,
+            0,
+            0
+          ],
+          "jsScore": 0.49999999968,
+          "thresholdDistance": 3.200000264769187e-10,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        }
+      ],
+      "omittedSampleCount": 7
+    },
+    {
+      "modelId": "single-channel",
+      "groupId": "boundary",
+      "variantId": "channel-up",
+      "expressionSyntaxAccepted": true,
+      "total": 7,
+      "invalid": 0,
+      "mismatches": 1,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [
+        {
+          "index": 2,
+          "input": [
+            7.9687499745,
+            0,
+            0
+          ],
+          "jsScore": 0.49999999968,
+          "thresholdDistance": 3.200000264769187e-10,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        }
+      ],
+      "omittedSampleCount": 7
+    },
+    {
+      "modelId": "single-channel",
+      "groupId": "boundary",
+      "variantId": "score-down",
+      "expressionSyntaxAccepted": true,
+      "total": 7,
+      "invalid": 0,
+      "mismatches": 1,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [
+        {
+          "index": 2,
+          "input": [
+            7.9687499745,
+            0,
+            0
+          ],
+          "jsScore": 0.49999999968,
+          "thresholdDistance": 3.200000264769187e-10,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        }
+      ],
+      "omittedSampleCount": 7
+    },
+    {
+      "modelId": "single-channel",
+      "groupId": "boundary",
+      "variantId": "score-up",
+      "expressionSyntaxAccepted": true,
+      "total": 7,
+      "invalid": 0,
+      "mismatches": 1,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [
+        {
+          "index": 2,
+          "input": [
+            7.9687499745,
+            0,
+            0
+          ],
+          "jsScore": 0.49999999968,
+          "thresholdDistance": 3.200000264769187e-10,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        }
+      ],
+      "omittedSampleCount": 7
+    },
+    {
+      "modelId": "single-channel",
+      "groupId": "boundary",
+      "variantId": "function-up",
+      "expressionSyntaxAccepted": true,
+      "total": 7,
+      "invalid": 0,
+      "mismatches": 1,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [
+        {
+          "index": 2,
+          "input": [
+            7.9687499745,
+            0,
+            0
+          ],
+          "jsScore": 0.49999999968,
+          "thresholdDistance": 3.200000264769187e-10,
+          "jsInk": "white",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 0 0 0)",
+            "channels": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "ink": "black"
+          }
+        }
+      ],
+      "omittedSampleCount": 7
+    },
+    {
+      "modelId": "high-power",
+      "groupId": "standard",
+      "variantId": "direct-down",
+      "expressionSyntaxAccepted": true,
+      "total": 780,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 780
+    },
+    {
+      "modelId": "high-power",
+      "groupId": "standard",
+      "variantId": "direct-up",
+      "expressionSyntaxAccepted": true,
+      "total": 780,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 780
+    },
+    {
+      "modelId": "high-power",
+      "groupId": "standard",
+      "variantId": "channel-down",
+      "expressionSyntaxAccepted": true,
+      "total": 780,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 780
+    },
+    {
+      "modelId": "high-power",
+      "groupId": "standard",
+      "variantId": "channel-up",
+      "expressionSyntaxAccepted": true,
+      "total": 780,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 780
+    },
+    {
+      "modelId": "high-power",
+      "groupId": "standard",
+      "variantId": "score-down",
+      "expressionSyntaxAccepted": true,
+      "total": 780,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 780
+    },
+    {
+      "modelId": "high-power",
+      "groupId": "standard",
+      "variantId": "score-up",
+      "expressionSyntaxAccepted": true,
+      "total": 780,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 780
+    },
+    {
+      "modelId": "high-power",
+      "groupId": "standard",
+      "variantId": "function-up",
+      "expressionSyntaxAccepted": true,
+      "total": 780,
+      "invalid": 0,
+      "mismatches": 0,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [],
+      "omittedSampleCount": 780
+    },
+    {
+      "modelId": "high-power",
+      "groupId": "boundary",
+      "variantId": "direct-down",
+      "expressionSyntaxAccepted": true,
+      "total": 8,
+      "invalid": 0,
+      "mismatches": 2,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [
+        {
+          "index": 4,
+          "input": [
+            221.99039366601164,
+            221.99039366601164,
+            221.99039366601164
+          ],
+          "jsScore": 0.5000000002871746,
+          "thresholdDistance": 2.8717461741933903e-10,
+          "jsInk": "black",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 1 1 1)",
+            "channels": [
+              1,
+              1,
+              1
+            ],
+            "alpha": 1,
+            "ink": "white"
+          }
+        },
+        {
+          "index": 7,
+          "input": [
+            236.72943707181304,
+            57.591558715794235,
+            244.4687404751312
+          ],
+          "jsScore": 0.5,
+          "thresholdDistance": 0,
+          "jsInk": "black",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 1 1 1)",
+            "channels": [
+              1,
+              1,
+              1
+            ],
+            "alpha": 1,
+            "ink": "white"
+          }
+        }
+      ],
+      "omittedSampleCount": 8
+    },
+    {
+      "modelId": "high-power",
+      "groupId": "boundary",
+      "variantId": "direct-up",
+      "expressionSyntaxAccepted": true,
+      "total": 8,
+      "invalid": 0,
+      "mismatches": 2,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [
+        {
+          "index": 4,
+          "input": [
+            221.99039366601164,
+            221.99039366601164,
+            221.99039366601164
+          ],
+          "jsScore": 0.5000000002871746,
+          "thresholdDistance": 2.8717461741933903e-10,
+          "jsInk": "black",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 1 1 1)",
+            "channels": [
+              1,
+              1,
+              1
+            ],
+            "alpha": 1,
+            "ink": "white"
+          }
+        },
+        {
+          "index": 7,
+          "input": [
+            236.72943707181304,
+            57.591558715794235,
+            244.4687404751312
+          ],
+          "jsScore": 0.5,
+          "thresholdDistance": 0,
+          "jsInk": "black",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 1 1 1)",
+            "channels": [
+              1,
+              1,
+              1
+            ],
+            "alpha": 1,
+            "ink": "white"
+          }
+        }
+      ],
+      "omittedSampleCount": 8
+    },
+    {
+      "modelId": "high-power",
+      "groupId": "boundary",
+      "variantId": "channel-down",
+      "expressionSyntaxAccepted": true,
+      "total": 8,
+      "invalid": 0,
+      "mismatches": 2,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [
+        {
+          "index": 4,
+          "input": [
+            221.99039366601164,
+            221.99039366601164,
+            221.99039366601164
+          ],
+          "jsScore": 0.5000000002871746,
+          "thresholdDistance": 2.8717461741933903e-10,
+          "jsInk": "black",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 1 1 1)",
+            "channels": [
+              1,
+              1,
+              1
+            ],
+            "alpha": 1,
+            "ink": "white"
+          }
+        },
+        {
+          "index": 7,
+          "input": [
+            236.72943707181304,
+            57.591558715794235,
+            244.4687404751312
+          ],
+          "jsScore": 0.5,
+          "thresholdDistance": 0,
+          "jsInk": "black",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 1 1 1)",
+            "channels": [
+              1,
+              1,
+              1
+            ],
+            "alpha": 1,
+            "ink": "white"
+          }
+        }
+      ],
+      "omittedSampleCount": 8
+    },
+    {
+      "modelId": "high-power",
+      "groupId": "boundary",
+      "variantId": "channel-up",
+      "expressionSyntaxAccepted": true,
+      "total": 8,
+      "invalid": 0,
+      "mismatches": 2,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [
+        {
+          "index": 4,
+          "input": [
+            221.99039366601164,
+            221.99039366601164,
+            221.99039366601164
+          ],
+          "jsScore": 0.5000000002871746,
+          "thresholdDistance": 2.8717461741933903e-10,
+          "jsInk": "black",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 1 1 1)",
+            "channels": [
+              1,
+              1,
+              1
+            ],
+            "alpha": 1,
+            "ink": "white"
+          }
+        },
+        {
+          "index": 7,
+          "input": [
+            236.72943707181304,
+            57.591558715794235,
+            244.4687404751312
+          ],
+          "jsScore": 0.5,
+          "thresholdDistance": 0,
+          "jsInk": "black",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 1 1 1)",
+            "channels": [
+              1,
+              1,
+              1
+            ],
+            "alpha": 1,
+            "ink": "white"
+          }
+        }
+      ],
+      "omittedSampleCount": 8
+    },
+    {
+      "modelId": "high-power",
+      "groupId": "boundary",
+      "variantId": "score-down",
+      "expressionSyntaxAccepted": true,
+      "total": 8,
+      "invalid": 0,
+      "mismatches": 2,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [
+        {
+          "index": 4,
+          "input": [
+            221.99039366601164,
+            221.99039366601164,
+            221.99039366601164
+          ],
+          "jsScore": 0.5000000002871746,
+          "thresholdDistance": 2.8717461741933903e-10,
+          "jsInk": "black",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 1 1 1)",
+            "channels": [
+              1,
+              1,
+              1
+            ],
+            "alpha": 1,
+            "ink": "white"
+          }
+        },
+        {
+          "index": 7,
+          "input": [
+            236.72943707181304,
+            57.591558715794235,
+            244.4687404751312
+          ],
+          "jsScore": 0.5,
+          "thresholdDistance": 0,
+          "jsInk": "black",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 1 1 1)",
+            "channels": [
+              1,
+              1,
+              1
+            ],
+            "alpha": 1,
+            "ink": "white"
+          }
+        }
+      ],
+      "omittedSampleCount": 8
+    },
+    {
+      "modelId": "high-power",
+      "groupId": "boundary",
+      "variantId": "score-up",
+      "expressionSyntaxAccepted": true,
+      "total": 8,
+      "invalid": 0,
+      "mismatches": 2,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [
+        {
+          "index": 4,
+          "input": [
+            221.99039366601164,
+            221.99039366601164,
+            221.99039366601164
+          ],
+          "jsScore": 0.5000000002871746,
+          "thresholdDistance": 2.8717461741933903e-10,
+          "jsInk": "black",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 1 1 1)",
+            "channels": [
+              1,
+              1,
+              1
+            ],
+            "alpha": 1,
+            "ink": "white"
+          }
+        },
+        {
+          "index": 7,
+          "input": [
+            236.72943707181304,
+            57.591558715794235,
+            244.4687404751312
+          ],
+          "jsScore": 0.5,
+          "thresholdDistance": 0,
+          "jsInk": "black",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 1 1 1)",
+            "channels": [
+              1,
+              1,
+              1
+            ],
+            "alpha": 1,
+            "ink": "white"
+          }
+        }
+      ],
+      "omittedSampleCount": 8
+    },
+    {
+      "modelId": "high-power",
+      "groupId": "boundary",
+      "variantId": "function-up",
+      "expressionSyntaxAccepted": true,
+      "total": 8,
+      "invalid": 0,
+      "mismatches": 2,
+      "outsideTolerance": 0,
+      "representationDifferences": 0,
+      "directUpDifferences": 0,
+      "examples": [
+        {
+          "index": 4,
+          "input": [
+            221.99039366601164,
+            221.99039366601164,
+            221.99039366601164
+          ],
+          "jsScore": 0.5000000002871746,
+          "thresholdDistance": 2.8717461741933903e-10,
+          "jsInk": "black",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 1 1 1)",
+            "channels": [
+              1,
+              1,
+              1
+            ],
+            "alpha": 1,
+            "ink": "white"
+          }
+        },
+        {
+          "index": 7,
+          "input": [
+            236.72943707181304,
+            57.591558715794235,
+            244.4687404751312
+          ],
+          "jsScore": 0.5,
+          "thresholdDistance": 0,
+          "jsInk": "black",
+          "css": {
+            "status": "binary",
+            "serialized": "color(srgb 1 1 1)",
+            "channels": [
+              1,
+              1,
+              1
+            ],
+            "alpha": 1,
+            "ink": "white"
+          }
+        }
+      ],
+      "omittedSampleCount": 8
+    }
+  ],
+  "exportKind": "summary"
+}

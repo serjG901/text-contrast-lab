@@ -1,0 +1,1816 @@
+{
+  "reportVersion": 1,
+  "suiteVersion": "css-model-probe-1",
+  "createdAt": "2026-12-11T13:41:59.764Z",
+  "environment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "devicePixelRatio": 1
+  },
+  "policy": {
+    "boundaryTolerance": 0.000001,
+    "expectedRule": "S < T => white; S >= T => black",
+    "input": "opaque sRGB; includes fractional boundary probes"
+  },
+  "negativeControls": [
+    {
+      "name": "Отсутствующая переменная",
+      "value": "var(--missing-probe-color)",
+      "actual": {
+        "computed": "rgb(18, 52, 86)",
+        "rgba": [18, 52, 86, 255],
+        "ink": null
+      },
+      "passed": true
+    },
+    {
+      "name": "Неизвестный канал",
+      "value": "color(from red srgb calc(y) 0 0)",
+      "actual": {
+        "computed": "rgb(18, 52, 86)",
+        "rgba": [18, 52, 86, 255],
+        "ink": null
+      },
+      "passed": true
+    }
+  ],
+  "results": [
+    {
+      "variant": "direct-down",
+      "variantName": "Прямое выражение · down",
+      "model": {
+        "id": "original",
+        "name": "Исходные веса, T = 0.5",
+        "weights": [1, 1.6, 0.4],
+        "threshold": 0.5,
+        "exponent": 1
+      },
+      "modelName": "Исходные веса, T = 0.5",
+      "syntax": true,
+      "total": 233,
+      "valid": 233,
+      "invalid": 0,
+      "mismatches": 30,
+      "boundaryMismatches": 30,
+      "examples": [
+        {
+          "inputRGB": [127.4999999745, 127.4999999745, 127.4999999745],
+          "score": 0.4999999999,
+          "thresholdDistance": 1.000000082740371e-10,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        },
+        {
+          "inputRGB": [
+            169.18624031706713, 102.96769667014222, 121.41351052676328
+          ],
+          "score": 0.4999999466666667,
+          "thresholdDistance": 5.333333330526102e-8,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        },
+        {
+          "inputRGB": [223.8068937161006, 49.68760905835872, 197.9822274763137],
+          "score": 0.4999999466666667,
+          "thresholdDistance": 5.333333330526102e-8,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        }
+      ]
+    },
+    {
+      "variant": "direct-up",
+      "variantName": "Прямое выражение · up",
+      "model": {
+        "id": "original",
+        "name": "Исходные веса, T = 0.5",
+        "weights": [1, 1.6, 0.4],
+        "threshold": 0.5,
+        "exponent": 1
+      },
+      "modelName": "Исходные веса, T = 0.5",
+      "syntax": true,
+      "total": 233,
+      "valid": 233,
+      "invalid": 0,
+      "mismatches": 5,
+      "boundaryMismatches": 5,
+      "examples": [
+        {
+          "inputRGB": [127.4999999745, 127.4999999745, 127.4999999745],
+          "score": 0.4999999999,
+          "thresholdDistance": 1.000000082740371e-10,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        },
+        {
+          "inputRGB": [
+            12.97229592106305, 204.41086564896978, 106.17579760146327
+          ],
+          "score": 0.5,
+          "thresholdDistance": 0,
+          "expected": "black",
+          "actual": {
+            "computed": "color(srgb 1 1 1)",
+            "rgba": [255, 255, 255, 255],
+            "ink": "white"
+          }
+        },
+        {
+          "inputRGB": [1.416701670968905, 181.16030467999144, 228.066925102612],
+          "score": 0.4999999466666667,
+          "thresholdDistance": 5.333333330526102e-8,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        }
+      ]
+    },
+    {
+      "variant": "channel-down",
+      "variantName": "Переменная канала · down",
+      "model": {
+        "id": "original",
+        "name": "Исходные веса, T = 0.5",
+        "weights": [1, 1.6, 0.4],
+        "threshold": 0.5,
+        "exponent": 1
+      },
+      "modelName": "Исходные веса, T = 0.5",
+      "syntax": true,
+      "total": 233,
+      "valid": 233,
+      "invalid": 0,
+      "mismatches": 30,
+      "boundaryMismatches": 30,
+      "examples": [
+        {
+          "inputRGB": [127.4999999745, 127.4999999745, 127.4999999745],
+          "score": 0.4999999999,
+          "thresholdDistance": 1.000000082740371e-10,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        },
+        {
+          "inputRGB": [
+            169.18624031706713, 102.96769667014222, 121.41351052676328
+          ],
+          "score": 0.4999999466666667,
+          "thresholdDistance": 5.333333330526102e-8,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        },
+        {
+          "inputRGB": [223.8068937161006, 49.68760905835872, 197.9822274763137],
+          "score": 0.4999999466666667,
+          "thresholdDistance": 5.333333330526102e-8,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        }
+      ]
+    },
+    {
+      "variant": "channel-up",
+      "variantName": "Переменная канала · up",
+      "model": {
+        "id": "original",
+        "name": "Исходные веса, T = 0.5",
+        "weights": [1, 1.6, 0.4],
+        "threshold": 0.5,
+        "exponent": 1
+      },
+      "modelName": "Исходные веса, T = 0.5",
+      "syntax": true,
+      "total": 233,
+      "valid": 233,
+      "invalid": 0,
+      "mismatches": 5,
+      "boundaryMismatches": 5,
+      "examples": [
+        {
+          "inputRGB": [127.4999999745, 127.4999999745, 127.4999999745],
+          "score": 0.4999999999,
+          "thresholdDistance": 1.000000082740371e-10,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        },
+        {
+          "inputRGB": [
+            12.97229592106305, 204.41086564896978, 106.17579760146327
+          ],
+          "score": 0.5,
+          "thresholdDistance": 0,
+          "expected": "black",
+          "actual": {
+            "computed": "color(srgb 1 1 1)",
+            "rgba": [255, 255, 255, 255],
+            "ink": "white"
+          }
+        },
+        {
+          "inputRGB": [1.416701670968905, 181.16030467999144, 228.066925102612],
+          "score": 0.4999999466666667,
+          "thresholdDistance": 5.333333330526102e-8,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        }
+      ]
+    },
+    {
+      "variant": "score-down",
+      "variantName": "Переменные оценки и канала · down",
+      "model": {
+        "id": "original",
+        "name": "Исходные веса, T = 0.5",
+        "weights": [1, 1.6, 0.4],
+        "threshold": 0.5,
+        "exponent": 1
+      },
+      "modelName": "Исходные веса, T = 0.5",
+      "syntax": true,
+      "total": 233,
+      "valid": 233,
+      "invalid": 0,
+      "mismatches": 30,
+      "boundaryMismatches": 30,
+      "examples": [
+        {
+          "inputRGB": [127.4999999745, 127.4999999745, 127.4999999745],
+          "score": 0.4999999999,
+          "thresholdDistance": 1.000000082740371e-10,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        },
+        {
+          "inputRGB": [
+            169.18624031706713, 102.96769667014222, 121.41351052676328
+          ],
+          "score": 0.4999999466666667,
+          "thresholdDistance": 5.333333330526102e-8,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        },
+        {
+          "inputRGB": [223.8068937161006, 49.68760905835872, 197.9822274763137],
+          "score": 0.4999999466666667,
+          "thresholdDistance": 5.333333330526102e-8,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        }
+      ]
+    },
+    {
+      "variant": "score-up",
+      "variantName": "Переменные оценки и канала · up",
+      "model": {
+        "id": "original",
+        "name": "Исходные веса, T = 0.5",
+        "weights": [1, 1.6, 0.4],
+        "threshold": 0.5,
+        "exponent": 1
+      },
+      "modelName": "Исходные веса, T = 0.5",
+      "syntax": true,
+      "total": 233,
+      "valid": 233,
+      "invalid": 0,
+      "mismatches": 5,
+      "boundaryMismatches": 5,
+      "examples": [
+        {
+          "inputRGB": [127.4999999745, 127.4999999745, 127.4999999745],
+          "score": 0.4999999999,
+          "thresholdDistance": 1.000000082740371e-10,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        },
+        {
+          "inputRGB": [
+            12.97229592106305, 204.41086564896978, 106.17579760146327
+          ],
+          "score": 0.5,
+          "thresholdDistance": 0,
+          "expected": "black",
+          "actual": {
+            "computed": "color(srgb 1 1 1)",
+            "rgba": [255, 255, 255, 255],
+            "ink": "white"
+          }
+        },
+        {
+          "inputRGB": [1.416701670968905, 181.16030467999144, 228.066925102612],
+          "score": 0.4999999466666667,
+          "thresholdDistance": 5.333333330526102e-8,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        }
+      ]
+    },
+    {
+      "variant": "function-up",
+      "variantName": "@function · up",
+      "model": {
+        "id": "original",
+        "name": "Исходные веса, T = 0.5",
+        "weights": [1, 1.6, 0.4],
+        "threshold": 0.5,
+        "exponent": 1
+      },
+      "modelName": "Исходные веса, T = 0.5",
+      "syntax": true,
+      "total": 233,
+      "valid": 233,
+      "invalid": 0,
+      "mismatches": 5,
+      "boundaryMismatches": 5,
+      "examples": [
+        {
+          "inputRGB": [127.4999999745, 127.4999999745, 127.4999999745],
+          "score": 0.4999999999,
+          "thresholdDistance": 1.000000082740371e-10,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        },
+        {
+          "inputRGB": [
+            12.97229592106305, 204.41086564896978, 106.17579760146327
+          ],
+          "score": 0.5,
+          "thresholdDistance": 0,
+          "expected": "black",
+          "actual": {
+            "computed": "color(srgb 1 1 1)",
+            "rgba": [255, 255, 255, 255],
+            "ink": "white"
+          }
+        },
+        {
+          "inputRGB": [1.416701670968905, 181.16030467999144, 228.066925102612],
+          "score": 0.4999999466666667,
+          "thresholdDistance": 5.333333330526102e-8,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        }
+      ]
+    },
+    {
+      "variant": "direct-down",
+      "variantName": "Прямое выражение · down",
+      "model": {
+        "id": "power",
+        "name": "Исходные веса, γ = 2.4",
+        "weights": [1, 1.6, 0.4],
+        "threshold": 0.5,
+        "exponent": 2.4
+      },
+      "modelName": "Исходные веса, γ = 2.4",
+      "syntax": true,
+      "total": 233,
+      "valid": 233,
+      "invalid": 0,
+      "mismatches": 9,
+      "boundaryMismatches": 9,
+      "examples": [
+        {
+          "inputRGB": [191.0341522762769, 191.0341522762769, 191.0341522762769],
+          "score": 0.49999999983981924,
+          "thresholdDistance": 1.6018075754686834e-10,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        },
+        {
+          "inputRGB": [
+            169.18624031706713, 214.7182579034201, 121.41351052676328
+          ],
+          "score": 0.49999999999999994,
+          "thresholdDistance": 5.551115123125783e-17,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        },
+        {
+          "inputRGB": [
+            249.96074341703206, 158.20591587098724, 95.58843444334343
+          ],
+          "score": 0.49999993439067464,
+          "thresholdDistance": 6.560932536148201e-8,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        }
+      ]
+    },
+    {
+      "variant": "direct-up",
+      "variantName": "Прямое выражение · up",
+      "model": {
+        "id": "power",
+        "name": "Исходные веса, γ = 2.4",
+        "weights": [1, 1.6, 0.4],
+        "threshold": 0.5,
+        "exponent": 2.4
+      },
+      "modelName": "Исходные веса, γ = 2.4",
+      "syntax": true,
+      "total": 233,
+      "valid": 233,
+      "invalid": 0,
+      "mismatches": 15,
+      "boundaryMismatches": 15,
+      "examples": [
+        {
+          "inputRGB": [191.0341522762769, 191.0341522762769, 191.0341522762769],
+          "score": 0.49999999983981924,
+          "thresholdDistance": 1.6018075754686834e-10,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        },
+        {
+          "inputRGB": [
+            169.18624031706713, 214.7182579034201, 121.41351052676328
+          ],
+          "score": 0.49999999999999994,
+          "thresholdDistance": 5.551115123125783e-17,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        },
+        {
+          "inputRGB": [
+            223.8068937161006, 163.53940120739972, 197.9822274763137
+          ],
+          "score": 0.5,
+          "thresholdDistance": 0,
+          "expected": "black",
+          "actual": {
+            "computed": "color(srgb 1 1 1)",
+            "rgba": [255, 255, 255, 255],
+            "ink": "white"
+          }
+        }
+      ]
+    },
+    {
+      "variant": "channel-down",
+      "variantName": "Переменная канала · down",
+      "model": {
+        "id": "power",
+        "name": "Исходные веса, γ = 2.4",
+        "weights": [1, 1.6, 0.4],
+        "threshold": 0.5,
+        "exponent": 2.4
+      },
+      "modelName": "Исходные веса, γ = 2.4",
+      "syntax": true,
+      "total": 233,
+      "valid": 233,
+      "invalid": 0,
+      "mismatches": 9,
+      "boundaryMismatches": 9,
+      "examples": [
+        {
+          "inputRGB": [191.0341522762769, 191.0341522762769, 191.0341522762769],
+          "score": 0.49999999983981924,
+          "thresholdDistance": 1.6018075754686834e-10,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        },
+        {
+          "inputRGB": [
+            169.18624031706713, 214.7182579034201, 121.41351052676328
+          ],
+          "score": 0.49999999999999994,
+          "thresholdDistance": 5.551115123125783e-17,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        },
+        {
+          "inputRGB": [
+            249.96074341703206, 158.20591587098724, 95.58843444334343
+          ],
+          "score": 0.49999993439067464,
+          "thresholdDistance": 6.560932536148201e-8,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        }
+      ]
+    },
+    {
+      "variant": "channel-up",
+      "variantName": "Переменная канала · up",
+      "model": {
+        "id": "power",
+        "name": "Исходные веса, γ = 2.4",
+        "weights": [1, 1.6, 0.4],
+        "threshold": 0.5,
+        "exponent": 2.4
+      },
+      "modelName": "Исходные веса, γ = 2.4",
+      "syntax": true,
+      "total": 233,
+      "valid": 233,
+      "invalid": 0,
+      "mismatches": 15,
+      "boundaryMismatches": 15,
+      "examples": [
+        {
+          "inputRGB": [191.0341522762769, 191.0341522762769, 191.0341522762769],
+          "score": 0.49999999983981924,
+          "thresholdDistance": 1.6018075754686834e-10,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        },
+        {
+          "inputRGB": [
+            169.18624031706713, 214.7182579034201, 121.41351052676328
+          ],
+          "score": 0.49999999999999994,
+          "thresholdDistance": 5.551115123125783e-17,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        },
+        {
+          "inputRGB": [
+            223.8068937161006, 163.53940120739972, 197.9822274763137
+          ],
+          "score": 0.5,
+          "thresholdDistance": 0,
+          "expected": "black",
+          "actual": {
+            "computed": "color(srgb 1 1 1)",
+            "rgba": [255, 255, 255, 255],
+            "ink": "white"
+          }
+        }
+      ]
+    },
+    {
+      "variant": "score-down",
+      "variantName": "Переменные оценки и канала · down",
+      "model": {
+        "id": "power",
+        "name": "Исходные веса, γ = 2.4",
+        "weights": [1, 1.6, 0.4],
+        "threshold": 0.5,
+        "exponent": 2.4
+      },
+      "modelName": "Исходные веса, γ = 2.4",
+      "syntax": true,
+      "total": 233,
+      "valid": 233,
+      "invalid": 0,
+      "mismatches": 9,
+      "boundaryMismatches": 9,
+      "examples": [
+        {
+          "inputRGB": [191.0341522762769, 191.0341522762769, 191.0341522762769],
+          "score": 0.49999999983981924,
+          "thresholdDistance": 1.6018075754686834e-10,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        },
+        {
+          "inputRGB": [
+            169.18624031706713, 214.7182579034201, 121.41351052676328
+          ],
+          "score": 0.49999999999999994,
+          "thresholdDistance": 5.551115123125783e-17,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        },
+        {
+          "inputRGB": [
+            249.96074341703206, 158.20591587098724, 95.58843444334343
+          ],
+          "score": 0.49999993439067464,
+          "thresholdDistance": 6.560932536148201e-8,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        }
+      ]
+    },
+    {
+      "variant": "score-up",
+      "variantName": "Переменные оценки и канала · up",
+      "model": {
+        "id": "power",
+        "name": "Исходные веса, γ = 2.4",
+        "weights": [1, 1.6, 0.4],
+        "threshold": 0.5,
+        "exponent": 2.4
+      },
+      "modelName": "Исходные веса, γ = 2.4",
+      "syntax": true,
+      "total": 233,
+      "valid": 233,
+      "invalid": 0,
+      "mismatches": 15,
+      "boundaryMismatches": 15,
+      "examples": [
+        {
+          "inputRGB": [191.0341522762769, 191.0341522762769, 191.0341522762769],
+          "score": 0.49999999983981924,
+          "thresholdDistance": 1.6018075754686834e-10,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        },
+        {
+          "inputRGB": [
+            169.18624031706713, 214.7182579034201, 121.41351052676328
+          ],
+          "score": 0.49999999999999994,
+          "thresholdDistance": 5.551115123125783e-17,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        },
+        {
+          "inputRGB": [
+            223.8068937161006, 163.53940120739972, 197.9822274763137
+          ],
+          "score": 0.5,
+          "thresholdDistance": 0,
+          "expected": "black",
+          "actual": {
+            "computed": "color(srgb 1 1 1)",
+            "rgba": [255, 255, 255, 255],
+            "ink": "white"
+          }
+        }
+      ]
+    },
+    {
+      "variant": "function-up",
+      "variantName": "@function · up",
+      "model": {
+        "id": "power",
+        "name": "Исходные веса, γ = 2.4",
+        "weights": [1, 1.6, 0.4],
+        "threshold": 0.5,
+        "exponent": 2.4
+      },
+      "modelName": "Исходные веса, γ = 2.4",
+      "syntax": true,
+      "total": 233,
+      "valid": 233,
+      "invalid": 0,
+      "mismatches": 15,
+      "boundaryMismatches": 15,
+      "examples": [
+        {
+          "inputRGB": [191.0341522762769, 191.0341522762769, 191.0341522762769],
+          "score": 0.49999999983981924,
+          "thresholdDistance": 1.6018075754686834e-10,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        },
+        {
+          "inputRGB": [
+            169.18624031706713, 214.7182579034201, 121.41351052676328
+          ],
+          "score": 0.49999999999999994,
+          "thresholdDistance": 5.551115123125783e-17,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        },
+        {
+          "inputRGB": [
+            223.8068937161006, 163.53940120739972, 197.9822274763137
+          ],
+          "score": 0.5,
+          "thresholdDistance": 0,
+          "expected": "black",
+          "actual": {
+            "computed": "color(srgb 1 1 1)",
+            "rgba": [255, 255, 255, 255],
+            "ink": "white"
+          }
+        }
+      ]
+    },
+    {
+      "variant": "direct-down",
+      "variantName": "Прямое выражение · down",
+      "model": {
+        "id": "threshold-zero",
+        "name": "Нижний порог T = 0",
+        "weights": [1, 1.6, 0.4],
+        "threshold": 0,
+        "exponent": 1
+      },
+      "modelName": "Нижний порог T = 0",
+      "syntax": true,
+      "total": 113,
+      "valid": 113,
+      "invalid": 0,
+      "mismatches": 0,
+      "boundaryMismatches": 0,
+      "examples": []
+    },
+    {
+      "variant": "direct-up",
+      "variantName": "Прямое выражение · up",
+      "model": {
+        "id": "threshold-zero",
+        "name": "Нижний порог T = 0",
+        "weights": [1, 1.6, 0.4],
+        "threshold": 0,
+        "exponent": 1
+      },
+      "modelName": "Нижний порог T = 0",
+      "syntax": true,
+      "total": 113,
+      "valid": 113,
+      "invalid": 0,
+      "mismatches": 0,
+      "boundaryMismatches": 0,
+      "examples": []
+    },
+    {
+      "variant": "channel-down",
+      "variantName": "Переменная канала · down",
+      "model": {
+        "id": "threshold-zero",
+        "name": "Нижний порог T = 0",
+        "weights": [1, 1.6, 0.4],
+        "threshold": 0,
+        "exponent": 1
+      },
+      "modelName": "Нижний порог T = 0",
+      "syntax": true,
+      "total": 113,
+      "valid": 113,
+      "invalid": 0,
+      "mismatches": 0,
+      "boundaryMismatches": 0,
+      "examples": []
+    },
+    {
+      "variant": "channel-up",
+      "variantName": "Переменная канала · up",
+      "model": {
+        "id": "threshold-zero",
+        "name": "Нижний порог T = 0",
+        "weights": [1, 1.6, 0.4],
+        "threshold": 0,
+        "exponent": 1
+      },
+      "modelName": "Нижний порог T = 0",
+      "syntax": true,
+      "total": 113,
+      "valid": 113,
+      "invalid": 0,
+      "mismatches": 0,
+      "boundaryMismatches": 0,
+      "examples": []
+    },
+    {
+      "variant": "score-down",
+      "variantName": "Переменные оценки и канала · down",
+      "model": {
+        "id": "threshold-zero",
+        "name": "Нижний порог T = 0",
+        "weights": [1, 1.6, 0.4],
+        "threshold": 0,
+        "exponent": 1
+      },
+      "modelName": "Нижний порог T = 0",
+      "syntax": true,
+      "total": 113,
+      "valid": 113,
+      "invalid": 0,
+      "mismatches": 0,
+      "boundaryMismatches": 0,
+      "examples": []
+    },
+    {
+      "variant": "score-up",
+      "variantName": "Переменные оценки и канала · up",
+      "model": {
+        "id": "threshold-zero",
+        "name": "Нижний порог T = 0",
+        "weights": [1, 1.6, 0.4],
+        "threshold": 0,
+        "exponent": 1
+      },
+      "modelName": "Нижний порог T = 0",
+      "syntax": true,
+      "total": 113,
+      "valid": 113,
+      "invalid": 0,
+      "mismatches": 0,
+      "boundaryMismatches": 0,
+      "examples": []
+    },
+    {
+      "variant": "function-up",
+      "variantName": "@function · up",
+      "model": {
+        "id": "threshold-zero",
+        "name": "Нижний порог T = 0",
+        "weights": [1, 1.6, 0.4],
+        "threshold": 0,
+        "exponent": 1
+      },
+      "modelName": "Нижний порог T = 0",
+      "syntax": true,
+      "total": 113,
+      "valid": 113,
+      "invalid": 0,
+      "mismatches": 0,
+      "boundaryMismatches": 0,
+      "examples": []
+    },
+    {
+      "variant": "direct-down",
+      "variantName": "Прямое выражение · down",
+      "model": {
+        "id": "threshold-one",
+        "name": "Верхний порог T = 1",
+        "weights": [1, 1.6, 0.4],
+        "threshold": 1,
+        "exponent": 1
+      },
+      "modelName": "Верхний порог T = 1",
+      "syntax": true,
+      "total": 113,
+      "valid": 113,
+      "invalid": 0,
+      "mismatches": 1,
+      "boundaryMismatches": 1,
+      "examples": [
+        {
+          "inputRGB": [
+            254.99999997449999, 254.99999997449999, 254.99999997449999
+          ],
+          "score": 0.9999999999,
+          "thresholdDistance": 1.000000082740371e-10,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        }
+      ]
+    },
+    {
+      "variant": "direct-up",
+      "variantName": "Прямое выражение · up",
+      "model": {
+        "id": "threshold-one",
+        "name": "Верхний порог T = 1",
+        "weights": [1, 1.6, 0.4],
+        "threshold": 1,
+        "exponent": 1
+      },
+      "modelName": "Верхний порог T = 1",
+      "syntax": true,
+      "total": 113,
+      "valid": 113,
+      "invalid": 0,
+      "mismatches": 1,
+      "boundaryMismatches": 1,
+      "examples": [
+        {
+          "inputRGB": [
+            254.99999997449999, 254.99999997449999, 254.99999997449999
+          ],
+          "score": 0.9999999999,
+          "thresholdDistance": 1.000000082740371e-10,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        }
+      ]
+    },
+    {
+      "variant": "channel-down",
+      "variantName": "Переменная канала · down",
+      "model": {
+        "id": "threshold-one",
+        "name": "Верхний порог T = 1",
+        "weights": [1, 1.6, 0.4],
+        "threshold": 1,
+        "exponent": 1
+      },
+      "modelName": "Верхний порог T = 1",
+      "syntax": true,
+      "total": 113,
+      "valid": 113,
+      "invalid": 0,
+      "mismatches": 1,
+      "boundaryMismatches": 1,
+      "examples": [
+        {
+          "inputRGB": [
+            254.99999997449999, 254.99999997449999, 254.99999997449999
+          ],
+          "score": 0.9999999999,
+          "thresholdDistance": 1.000000082740371e-10,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        }
+      ]
+    },
+    {
+      "variant": "channel-up",
+      "variantName": "Переменная канала · up",
+      "model": {
+        "id": "threshold-one",
+        "name": "Верхний порог T = 1",
+        "weights": [1, 1.6, 0.4],
+        "threshold": 1,
+        "exponent": 1
+      },
+      "modelName": "Верхний порог T = 1",
+      "syntax": true,
+      "total": 113,
+      "valid": 113,
+      "invalid": 0,
+      "mismatches": 1,
+      "boundaryMismatches": 1,
+      "examples": [
+        {
+          "inputRGB": [
+            254.99999997449999, 254.99999997449999, 254.99999997449999
+          ],
+          "score": 0.9999999999,
+          "thresholdDistance": 1.000000082740371e-10,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        }
+      ]
+    },
+    {
+      "variant": "score-down",
+      "variantName": "Переменные оценки и канала · down",
+      "model": {
+        "id": "threshold-one",
+        "name": "Верхний порог T = 1",
+        "weights": [1, 1.6, 0.4],
+        "threshold": 1,
+        "exponent": 1
+      },
+      "modelName": "Верхний порог T = 1",
+      "syntax": true,
+      "total": 113,
+      "valid": 113,
+      "invalid": 0,
+      "mismatches": 1,
+      "boundaryMismatches": 1,
+      "examples": [
+        {
+          "inputRGB": [
+            254.99999997449999, 254.99999997449999, 254.99999997449999
+          ],
+          "score": 0.9999999999,
+          "thresholdDistance": 1.000000082740371e-10,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        }
+      ]
+    },
+    {
+      "variant": "score-up",
+      "variantName": "Переменные оценки и канала · up",
+      "model": {
+        "id": "threshold-one",
+        "name": "Верхний порог T = 1",
+        "weights": [1, 1.6, 0.4],
+        "threshold": 1,
+        "exponent": 1
+      },
+      "modelName": "Верхний порог T = 1",
+      "syntax": true,
+      "total": 113,
+      "valid": 113,
+      "invalid": 0,
+      "mismatches": 1,
+      "boundaryMismatches": 1,
+      "examples": [
+        {
+          "inputRGB": [
+            254.99999997449999, 254.99999997449999, 254.99999997449999
+          ],
+          "score": 0.9999999999,
+          "thresholdDistance": 1.000000082740371e-10,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        }
+      ]
+    },
+    {
+      "variant": "function-up",
+      "variantName": "@function · up",
+      "model": {
+        "id": "threshold-one",
+        "name": "Верхний порог T = 1",
+        "weights": [1, 1.6, 0.4],
+        "threshold": 1,
+        "exponent": 1
+      },
+      "modelName": "Верхний порог T = 1",
+      "syntax": true,
+      "total": 113,
+      "valid": 113,
+      "invalid": 0,
+      "mismatches": 1,
+      "boundaryMismatches": 1,
+      "examples": [
+        {
+          "inputRGB": [
+            254.99999997449999, 254.99999997449999, 254.99999997449999
+          ],
+          "score": 0.9999999999,
+          "thresholdDistance": 1.000000082740371e-10,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        }
+      ]
+    },
+    {
+      "variant": "direct-down",
+      "variantName": "Прямое выражение · down",
+      "model": {
+        "id": "single-channel",
+        "name": "Только R, γ = 0.2",
+        "weights": [1, 0, 0],
+        "threshold": 0.5,
+        "exponent": 0.2
+      },
+      "modelName": "Только R, γ = 0.2",
+      "syntax": true,
+      "total": 233,
+      "valid": 233,
+      "invalid": 0,
+      "mismatches": 1,
+      "boundaryMismatches": 1,
+      "examples": [
+        {
+          "inputRGB": [7.9687499745, 7.9687499745, 7.9687499745],
+          "score": 0.49999999968,
+          "thresholdDistance": 3.200000264769187e-10,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        }
+      ]
+    },
+    {
+      "variant": "direct-up",
+      "variantName": "Прямое выражение · up",
+      "model": {
+        "id": "single-channel",
+        "name": "Только R, γ = 0.2",
+        "weights": [1, 0, 0],
+        "threshold": 0.5,
+        "exponent": 0.2
+      },
+      "modelName": "Только R, γ = 0.2",
+      "syntax": true,
+      "total": 233,
+      "valid": 233,
+      "invalid": 0,
+      "mismatches": 1,
+      "boundaryMismatches": 1,
+      "examples": [
+        {
+          "inputRGB": [7.9687499745, 7.9687499745, 7.9687499745],
+          "score": 0.49999999968,
+          "thresholdDistance": 3.200000264769187e-10,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        }
+      ]
+    },
+    {
+      "variant": "channel-down",
+      "variantName": "Переменная канала · down",
+      "model": {
+        "id": "single-channel",
+        "name": "Только R, γ = 0.2",
+        "weights": [1, 0, 0],
+        "threshold": 0.5,
+        "exponent": 0.2
+      },
+      "modelName": "Только R, γ = 0.2",
+      "syntax": true,
+      "total": 233,
+      "valid": 233,
+      "invalid": 0,
+      "mismatches": 1,
+      "boundaryMismatches": 1,
+      "examples": [
+        {
+          "inputRGB": [7.9687499745, 7.9687499745, 7.9687499745],
+          "score": 0.49999999968,
+          "thresholdDistance": 3.200000264769187e-10,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        }
+      ]
+    },
+    {
+      "variant": "channel-up",
+      "variantName": "Переменная канала · up",
+      "model": {
+        "id": "single-channel",
+        "name": "Только R, γ = 0.2",
+        "weights": [1, 0, 0],
+        "threshold": 0.5,
+        "exponent": 0.2
+      },
+      "modelName": "Только R, γ = 0.2",
+      "syntax": true,
+      "total": 233,
+      "valid": 233,
+      "invalid": 0,
+      "mismatches": 1,
+      "boundaryMismatches": 1,
+      "examples": [
+        {
+          "inputRGB": [7.9687499745, 7.9687499745, 7.9687499745],
+          "score": 0.49999999968,
+          "thresholdDistance": 3.200000264769187e-10,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        }
+      ]
+    },
+    {
+      "variant": "score-down",
+      "variantName": "Переменные оценки и канала · down",
+      "model": {
+        "id": "single-channel",
+        "name": "Только R, γ = 0.2",
+        "weights": [1, 0, 0],
+        "threshold": 0.5,
+        "exponent": 0.2
+      },
+      "modelName": "Только R, γ = 0.2",
+      "syntax": true,
+      "total": 233,
+      "valid": 233,
+      "invalid": 0,
+      "mismatches": 1,
+      "boundaryMismatches": 1,
+      "examples": [
+        {
+          "inputRGB": [7.9687499745, 7.9687499745, 7.9687499745],
+          "score": 0.49999999968,
+          "thresholdDistance": 3.200000264769187e-10,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        }
+      ]
+    },
+    {
+      "variant": "score-up",
+      "variantName": "Переменные оценки и канала · up",
+      "model": {
+        "id": "single-channel",
+        "name": "Только R, γ = 0.2",
+        "weights": [1, 0, 0],
+        "threshold": 0.5,
+        "exponent": 0.2
+      },
+      "modelName": "Только R, γ = 0.2",
+      "syntax": true,
+      "total": 233,
+      "valid": 233,
+      "invalid": 0,
+      "mismatches": 1,
+      "boundaryMismatches": 1,
+      "examples": [
+        {
+          "inputRGB": [7.9687499745, 7.9687499745, 7.9687499745],
+          "score": 0.49999999968,
+          "thresholdDistance": 3.200000264769187e-10,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        }
+      ]
+    },
+    {
+      "variant": "function-up",
+      "variantName": "@function · up",
+      "model": {
+        "id": "single-channel",
+        "name": "Только R, γ = 0.2",
+        "weights": [1, 0, 0],
+        "threshold": 0.5,
+        "exponent": 0.2
+      },
+      "modelName": "Только R, γ = 0.2",
+      "syntax": true,
+      "total": 233,
+      "valid": 233,
+      "invalid": 0,
+      "mismatches": 1,
+      "boundaryMismatches": 1,
+      "examples": [
+        {
+          "inputRGB": [7.9687499745, 7.9687499745, 7.9687499745],
+          "score": 0.49999999968,
+          "thresholdDistance": 3.200000264769187e-10,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        }
+      ]
+    },
+    {
+      "variant": "direct-down",
+      "variantName": "Прямое выражение · down",
+      "model": {
+        "id": "high-power",
+        "name": "Равные веса, γ = 5",
+        "weights": [1, 1, 1],
+        "threshold": 0.5,
+        "exponent": 5
+      },
+      "modelName": "Равные веса, γ = 5",
+      "syntax": true,
+      "total": 152,
+      "valid": 152,
+      "invalid": 0,
+      "mismatches": 8,
+      "boundaryMismatches": 8,
+      "examples": [
+        {
+          "inputRGB": [
+            221.99039366601164, 221.99039366601164, 221.99039366601164
+          ],
+          "score": 0.5000000002871746,
+          "thresholdDistance": 2.8717461741933903e-10,
+          "expected": "black",
+          "actual": {
+            "computed": "color(srgb 1 1 1)",
+            "rgba": [255, 255, 255, 255],
+            "ink": "white"
+          }
+        },
+        {
+          "inputRGB": [
+            236.72943707181304, 57.591558715794235, 244.4687404751312
+          ],
+          "score": 0.5,
+          "thresholdDistance": 0,
+          "expected": "black",
+          "actual": {
+            "computed": "color(srgb 1 1 1)",
+            "rgba": [255, 255, 255, 255],
+            "ink": "white"
+          }
+        },
+        {
+          "inputRGB": [
+            115.45221210872397, 230.04894102341495, 248.75433285254985
+          ],
+          "score": 0.4999999929967884,
+          "thresholdDistance": 7.003211621725569e-9,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        }
+      ]
+    },
+    {
+      "variant": "direct-up",
+      "variantName": "Прямое выражение · up",
+      "model": {
+        "id": "high-power",
+        "name": "Равные веса, γ = 5",
+        "weights": [1, 1, 1],
+        "threshold": 0.5,
+        "exponent": 5
+      },
+      "modelName": "Равные веса, γ = 5",
+      "syntax": true,
+      "total": 152,
+      "valid": 152,
+      "invalid": 0,
+      "mismatches": 6,
+      "boundaryMismatches": 6,
+      "examples": [
+        {
+          "inputRGB": [
+            221.99039366601164, 221.99039366601164, 221.99039366601164
+          ],
+          "score": 0.5000000002871746,
+          "thresholdDistance": 2.8717461741933903e-10,
+          "expected": "black",
+          "actual": {
+            "computed": "color(srgb 1 1 1)",
+            "rgba": [255, 255, 255, 255],
+            "ink": "white"
+          }
+        },
+        {
+          "inputRGB": [
+            236.72943707181304, 57.591558715794235, 244.4687404751312
+          ],
+          "score": 0.5,
+          "thresholdDistance": 0,
+          "expected": "black",
+          "actual": {
+            "computed": "color(srgb 1 1 1)",
+            "rgba": [255, 255, 255, 255],
+            "ink": "white"
+          }
+        },
+        {
+          "inputRGB": [
+            115.45223760872396, 230.04894102341495, 248.75433285254985
+          ],
+          "score": 0.5,
+          "thresholdDistance": 0,
+          "expected": "black",
+          "actual": {
+            "computed": "color(srgb 1 1 1)",
+            "rgba": [255, 255, 255, 255],
+            "ink": "white"
+          }
+        }
+      ]
+    },
+    {
+      "variant": "channel-down",
+      "variantName": "Переменная канала · down",
+      "model": {
+        "id": "high-power",
+        "name": "Равные веса, γ = 5",
+        "weights": [1, 1, 1],
+        "threshold": 0.5,
+        "exponent": 5
+      },
+      "modelName": "Равные веса, γ = 5",
+      "syntax": true,
+      "total": 152,
+      "valid": 152,
+      "invalid": 0,
+      "mismatches": 8,
+      "boundaryMismatches": 8,
+      "examples": [
+        {
+          "inputRGB": [
+            221.99039366601164, 221.99039366601164, 221.99039366601164
+          ],
+          "score": 0.5000000002871746,
+          "thresholdDistance": 2.8717461741933903e-10,
+          "expected": "black",
+          "actual": {
+            "computed": "color(srgb 1 1 1)",
+            "rgba": [255, 255, 255, 255],
+            "ink": "white"
+          }
+        },
+        {
+          "inputRGB": [
+            236.72943707181304, 57.591558715794235, 244.4687404751312
+          ],
+          "score": 0.5,
+          "thresholdDistance": 0,
+          "expected": "black",
+          "actual": {
+            "computed": "color(srgb 1 1 1)",
+            "rgba": [255, 255, 255, 255],
+            "ink": "white"
+          }
+        },
+        {
+          "inputRGB": [
+            115.45221210872397, 230.04894102341495, 248.75433285254985
+          ],
+          "score": 0.4999999929967884,
+          "thresholdDistance": 7.003211621725569e-9,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        }
+      ]
+    },
+    {
+      "variant": "channel-up",
+      "variantName": "Переменная канала · up",
+      "model": {
+        "id": "high-power",
+        "name": "Равные веса, γ = 5",
+        "weights": [1, 1, 1],
+        "threshold": 0.5,
+        "exponent": 5
+      },
+      "modelName": "Равные веса, γ = 5",
+      "syntax": true,
+      "total": 152,
+      "valid": 152,
+      "invalid": 0,
+      "mismatches": 6,
+      "boundaryMismatches": 6,
+      "examples": [
+        {
+          "inputRGB": [
+            221.99039366601164, 221.99039366601164, 221.99039366601164
+          ],
+          "score": 0.5000000002871746,
+          "thresholdDistance": 2.8717461741933903e-10,
+          "expected": "black",
+          "actual": {
+            "computed": "color(srgb 1 1 1)",
+            "rgba": [255, 255, 255, 255],
+            "ink": "white"
+          }
+        },
+        {
+          "inputRGB": [
+            236.72943707181304, 57.591558715794235, 244.4687404751312
+          ],
+          "score": 0.5,
+          "thresholdDistance": 0,
+          "expected": "black",
+          "actual": {
+            "computed": "color(srgb 1 1 1)",
+            "rgba": [255, 255, 255, 255],
+            "ink": "white"
+          }
+        },
+        {
+          "inputRGB": [
+            115.45223760872396, 230.04894102341495, 248.75433285254985
+          ],
+          "score": 0.5,
+          "thresholdDistance": 0,
+          "expected": "black",
+          "actual": {
+            "computed": "color(srgb 1 1 1)",
+            "rgba": [255, 255, 255, 255],
+            "ink": "white"
+          }
+        }
+      ]
+    },
+    {
+      "variant": "score-down",
+      "variantName": "Переменные оценки и канала · down",
+      "model": {
+        "id": "high-power",
+        "name": "Равные веса, γ = 5",
+        "weights": [1, 1, 1],
+        "threshold": 0.5,
+        "exponent": 5
+      },
+      "modelName": "Равные веса, γ = 5",
+      "syntax": true,
+      "total": 152,
+      "valid": 152,
+      "invalid": 0,
+      "mismatches": 8,
+      "boundaryMismatches": 8,
+      "examples": [
+        {
+          "inputRGB": [
+            221.99039366601164, 221.99039366601164, 221.99039366601164
+          ],
+          "score": 0.5000000002871746,
+          "thresholdDistance": 2.8717461741933903e-10,
+          "expected": "black",
+          "actual": {
+            "computed": "color(srgb 1 1 1)",
+            "rgba": [255, 255, 255, 255],
+            "ink": "white"
+          }
+        },
+        {
+          "inputRGB": [
+            236.72943707181304, 57.591558715794235, 244.4687404751312
+          ],
+          "score": 0.5,
+          "thresholdDistance": 0,
+          "expected": "black",
+          "actual": {
+            "computed": "color(srgb 1 1 1)",
+            "rgba": [255, 255, 255, 255],
+            "ink": "white"
+          }
+        },
+        {
+          "inputRGB": [
+            115.45221210872397, 230.04894102341495, 248.75433285254985
+          ],
+          "score": 0.4999999929967884,
+          "thresholdDistance": 7.003211621725569e-9,
+          "expected": "white",
+          "actual": {
+            "computed": "color(srgb 0 0 0)",
+            "rgba": [0, 0, 0, 255],
+            "ink": "black"
+          }
+        }
+      ]
+    },
+    {
+      "variant": "score-up",
+      "variantName": "Переменные оценки и канала · up",
+      "model": {
+        "id": "high-power",
+        "name": "Равные веса, γ = 5",
+        "weights": [1, 1, 1],
+        "threshold": 0.5,
+        "exponent": 5
+      },
+      "modelName": "Равные веса, γ = 5",
+      "syntax": true,
+      "total": 152,
+      "valid": 152,
+      "invalid": 0,
+      "mismatches": 6,
+      "boundaryMismatches": 6,
+      "examples": [
+        {
+          "inputRGB": [
+            221.99039366601164, 221.99039366601164, 221.99039366601164
+          ],
+          "score": 0.5000000002871746,
+          "thresholdDistance": 2.8717461741933903e-10,
+          "expected": "black",
+          "actual": {
+            "computed": "color(srgb 1 1 1)",
+            "rgba": [255, 255, 255, 255],
+            "ink": "white"
+          }
+        },
+        {
+          "inputRGB": [
+            236.72943707181304, 57.591558715794235, 244.4687404751312
+          ],
+          "score": 0.5,
+          "thresholdDistance": 0,
+          "expected": "black",
+          "actual": {
+            "computed": "color(srgb 1 1 1)",
+            "rgba": [255, 255, 255, 255],
+            "ink": "white"
+          }
+        },
+        {
+          "inputRGB": [
+            115.45223760872396, 230.04894102341495, 248.75433285254985
+          ],
+          "score": 0.5,
+          "thresholdDistance": 0,
+          "expected": "black",
+          "actual": {
+            "computed": "color(srgb 1 1 1)",
+            "rgba": [255, 255, 255, 255],
+            "ink": "white"
+          }
+        }
+      ]
+    },
+    {
+      "variant": "function-up",
+      "variantName": "@function · up",
+      "model": {
+        "id": "high-power",
+        "name": "Равные веса, γ = 5",
+        "weights": [1, 1, 1],
+        "threshold": 0.5,
+        "exponent": 5
+      },
+      "modelName": "Равные веса, γ = 5",
+      "syntax": true,
+      "total": 152,
+      "valid": 152,
+      "invalid": 0,
+      "mismatches": 6,
+      "boundaryMismatches": 6,
+      "examples": [
+        {
+          "inputRGB": [
+            221.99039366601164, 221.99039366601164, 221.99039366601164
+          ],
+          "score": 0.5000000002871746,
+          "thresholdDistance": 2.8717461741933903e-10,
+          "expected": "black",
+          "actual": {
+            "computed": "color(srgb 1 1 1)",
+            "rgba": [255, 255, 255, 255],
+            "ink": "white"
+          }
+        },
+        {
+          "inputRGB": [
+            236.72943707181304, 57.591558715794235, 244.4687404751312
+          ],
+          "score": 0.5,
+          "thresholdDistance": 0,
+          "expected": "black",
+          "actual": {
+            "computed": "color(srgb 1 1 1)",
+            "rgba": [255, 255, 255, 255],
+            "ink": "white"
+          }
+        },
+        {
+          "inputRGB": [
+            115.45223760872396, 230.04894102341495, 248.75433285254985
+          ],
+          "score": 0.5,
+          "thresholdDistance": 0,
+          "expected": "black",
+          "actual": {
+            "computed": "color(srgb 1 1 1)",
+            "rgba": [255, 255, 255, 255],
+            "ink": "white"
+          }
+        }
+      ]
+    }
+  ]
+}

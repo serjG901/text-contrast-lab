@@ -1,0 +1,20 @@
+tcl-palette-generator {
+  display: grid;
+  gap: var(--field-group-gap);
+}
+
+tcl-palette-generator > .field {
+  justify-self: start;
+}
+
+tcl-palette-generator > .hint {
+  margin: 0;
+}
+
+.tcl-palette-generator__error {
+  margin: 0;
+
+  color: var(--status-error-text);
+  font-size: var(--font-size-small);
+  line-height: 1.6;
+}

@@ -1,0 +1,55 @@
+tcl-geometry-editor {
+  display: block;
+}
+
+.tcl-geometry-editor__details {
+  min-inline-size: 0;
+}
+
+.tcl-geometry-editor__details > summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.tcl-geometry-editor__group {
+  min-inline-size: 0;
+
+  margin: var(--settings-group-gap, 1.5rem) 0;
+
+  padding: 0;
+  border: 0;
+}
+
+.tcl-geometry-editor__group > legend {
+  padding: 0;
+  margin-block-end: var(--field-group-heading-gap, 0.75rem);
+
+  font-weight: 600;
+}
+
+.tcl-geometry-editor__group > .check {
+  margin-block-end: var(--field-group-gap, 1rem);
+}
+
+.tcl-geometry-editor__details > .fields {
+  margin-block: var(--settings-group-gap, 1.5rem);
+}
+
+.tcl-geometry-editor__shadow-controls {
+  display: grid;
+  gap: var(--field-group-gap, 1rem);
+
+  margin-block-start: var(--field-group-gap, 1rem);
+}
+
+.tcl-geometry-editor__error {
+  margin-block-end: 0;
+
+  color: var(--text-error);
+  font-size: var(--font-size-small, 0.8125rem);
+  line-height: 1.6;
+}
+
+.tcl-geometry-editor__reset {
+  margin-block-start: var(--settings-group-gap);
+}

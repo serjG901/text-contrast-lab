@@ -1,0 +1,122 @@
+.tcl-dtcg-importer {
+  display: grid;
+  gap: var(--field-group-gap, 1rem);
+
+  min-inline-size: 0;
+}
+
+.tcl-dtcg-importer > p {
+  margin-block: 0;
+}
+
+.tcl-dtcg-importer > button {
+  justify-self: start;
+}
+
+.tcl-dtcg-importer__file-actions,
+.tcl-dtcg-importer__navigation,
+.tcl-dtcg-importer__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: var(--control-group-gap, 0.75rem);
+}
+
+.tcl-dtcg-importer__selected {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.tcl-dtcg-importer__selected-name {
+  unicode-bidi: isolate;
+}
+
+/*
+ * StatusView owns tone and child content.
+ * The owner supplies typography, as in LocalFontPicker.
+ *
+ * Keep this local: not every application status necessarily
+ * has the same presentation size.
+ */
+.tcl-dtcg-importer > .tcl-status {
+  min-block-size: 1.6em;
+
+  font-size: var(--font-size-small, 0.8125rem);
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+.tcl-dtcg-importer__report {
+  display: grid;
+  gap: var(--field-group-gap, 1rem);
+
+  min-inline-size: 0;
+}
+
+.tcl-dtcg-importer__report > p {
+  margin-block: 0;
+}
+
+.tcl-dtcg-importer__report > details {
+  min-inline-size: 0;
+}
+
+.tcl-dtcg-importer__report > details > summary {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.tcl-dtcg-importer__report ol {
+  padding-inline-start: 1.75rem;
+
+  font-size: var(--font-size-small, 0.8125rem);
+  line-height: 1.6;
+}
+
+.tcl-dtcg-importer__report li {
+  margin-block: var(--field-gap, 0.5rem);
+  overflow-wrap: anywhere;
+}
+
+.tcl-dtcg-importer__report code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.tcl-dtcg-importer__navigation > span {
+  font-size: var(--font-size-small, 0.8125rem);
+  line-height: 1.6;
+}
+
+/*
+ * Same control scale as the application's .check.
+ * Top alignment accommodates multiline confirmation text.
+ */
+.tcl-dtcg-importer__confirmation {
+  display: flex;
+  align-items: flex-start;
+
+  gap: var(--space-2, 0.5rem);
+
+  min-block-size: var(--control-min-size);
+
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.tcl-dtcg-importer__confirmation > input {
+  flex: none;
+  margin-block-start: 0.2em;
+}
+
+.tcl-dtcg-importer__confirmation > span {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.tcl-dtcg-importer [hidden] {
+  display: none;
+}

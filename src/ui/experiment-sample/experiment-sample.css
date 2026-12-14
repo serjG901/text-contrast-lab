@@ -1,0 +1,63 @@
+.tcl-experiment-sample {
+  position: relative;
+
+  display: flex;
+
+  box-sizing: border-box;
+
+  inline-size: var(--experiment-scene-width, 320px);
+  min-inline-size: var(--experiment-scene-width, 320px);
+
+  /*
+   * No independent surrounding surface or surrounding padding.
+   * This element and the comparison gaps share one backdrop.
+   */
+}
+
+.tcl-experiment-sample__stage {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 1;
+
+  box-sizing: border-box;
+  min-inline-size: 0;
+
+  min-block-size: var(--scene-min-height, 12rem);
+  padding: var(--scene-inner-padding, 1rem);
+}
+
+.tcl-experiment-sample[data-kind="tag"] .tcl-experiment-sample__stage,
+.tcl-experiment-sample[data-kind="button"] .tcl-experiment-sample__stage {
+  padding: var(--scene-compact-component-space, 2rem);
+}
+
+.tcl-experiment-sample__component {
+  position: relative;
+  flex: 0 1 auto;
+}
+
+/*
+ * Experimental buttons retain visible keyboard focus.
+ * The outline is service feedback, not part of contrast metrics.
+ */
+.tcl-experiment-sample__component:focus-visible {
+  outline: 3px solid var(--focus-color, Highlight);
+  outline-offset: 3px;
+}
+
+.tcl-experiment-sample__component:disabled {
+  opacity: 1;
+}
+
+.tcl-experiment-sample__composite-probe {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+
+  visibility: hidden;
+  pointer-events: none;
+}

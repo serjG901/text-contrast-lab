@@ -1,0 +1,67 @@
+tcl-custom-palette-editor {
+  display: block;
+  min-inline-size: 0;
+}
+
+.tcl-custom-palette-editor__list {
+  display: grid;
+  gap: var(--field-group-gap);
+
+  max-block-size: 32rem;
+  overflow: auto;
+
+  padding: var(--space-1);
+  margin: calc(-1 * var(--space-1));
+}
+
+.tcl-custom-palette-editor__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+
+  align-items: start;
+  gap: var(--control-group-gap);
+}
+
+.tcl-custom-palette-editor__row > details {
+  min-inline-size: 0;
+  padding: var(--settings-disclosure-padding);
+
+  background: var(--surface-settings-disclosure);
+}
+
+.tcl-custom-palette-editor__row summary {
+  cursor: pointer;
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+.tcl-custom-palette-editor__row code {
+  font-size: var(--font-size-small);
+}
+
+.tcl-custom-palette-editor__row details > .field,
+.tcl-custom-palette-editor__color:not(:empty) {
+  margin-block-start: var(--field-group-gap);
+}
+
+.tcl-custom-palette-editor__row-error {
+  color: var(--status-error-text);
+  font-size: var(--font-size-small);
+}
+
+.tcl-custom-palette-editor__error {
+  color: var(--status-error-text);
+  font-size: var(--font-size-small);
+  line-height: 1.6;
+}
+
+tcl-custom-palette-editor > .button {
+  margin-block-start: var(--field-group-gap);
+}
+
+@media (max-width: 30rem) {
+  .tcl-custom-palette-editor__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

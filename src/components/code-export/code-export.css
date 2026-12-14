@@ -1,0 +1,111 @@
+tcl-code-export {
+  display: block;
+}
+
+.tcl-code-export__details {
+  min-inline-size: 0;
+}
+
+.tcl-code-export__details > summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.tcl-code-export__details > .fields {
+  margin-block-start: var(--settings-group-gap, 1.5rem);
+}
+
+.tcl-code-export__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: var(--control-group-gap, 0.75rem);
+  margin-block-start: var(--field-group-gap, 1rem);
+}
+
+.tcl-code-export__warning {
+  padding: var(--notice-padding, 0.75rem 1rem);
+
+  background: var(--notice-background);
+  color: var(--notice-text);
+
+  font-size: var(--font-size-small, 0.8125rem);
+  line-height: 1.6;
+}
+
+.tcl-code-export__error {
+  color: var(--text-error);
+  font-size: var(--font-size-small, 0.8125rem);
+  line-height: 1.6;
+}
+
+.tcl-code-export__feedback {
+  display: flex;
+  align-items: baseline;
+
+  inline-size: fit-content;
+  max-inline-size: 100%;
+
+  min-block-size: var(--feedback-reserved-size, 2.5rem);
+
+  gap: var(--space-2, 0.5rem);
+  margin: var(--space-3, 0.75rem) 0 0;
+  padding: var(--feedback-padding, 0.5rem 0.75rem);
+
+  font-size: var(--font-size-small, 0.8125rem);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.tcl-code-export__feedback > :last-child {
+  min-inline-size: 0;
+}
+
+.tcl-code-export__feedback[data-kind="success"] {
+  background: var(--feedback-success-background);
+  color: var(--feedback-success-text);
+}
+
+.tcl-code-export__feedback[data-kind="warning"] {
+  background: var(--feedback-warning-background);
+  color: var(--feedback-warning-text);
+}
+
+.tcl-code-export__verification {
+  min-block-size: 1.6em;
+  margin-block: var(--space-3, 0.75rem);
+
+  color: var(--text-secondary);
+  font-size: var(--font-size-small, 0.8125rem);
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+.tcl-code-export__code {
+  max-block-size: var(--code-max-size, 32rem);
+  margin: 0;
+
+  padding: var(--code-padding, 1rem);
+  overflow: auto;
+
+  background: var(--surface-code);
+  color: var(--text-primary);
+
+  font-family: var(--font-family-mono, monospace);
+  font-size: var(--font-size-code, 0.75rem);
+  line-height: 1.7;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+
+@media (forced-colors: active) {
+  .tcl-code-export__warning,
+  .tcl-code-export__feedback[data-kind] {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}

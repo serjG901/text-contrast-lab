@@ -1,0 +1,59 @@
+.tcl-confirm-dialog {
+  box-sizing: border-box;
+
+  inline-size: min(36rem, calc(100% - 2rem));
+  max-inline-size: calc(100% - 2rem);
+  max-block-size: calc(100dvh - 2rem);
+
+  overflow: auto;
+
+  padding: var(--dialog-padding);
+
+  border: 0;
+  border-radius: var(--dialog-radius);
+
+  background: var(--surface-panel);
+  color: var(--text-primary);
+
+  box-shadow: 0 1rem 4rem rgb(0 0 0 / 0.25);
+}
+
+.tcl-confirm-dialog::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+
+.tcl-confirm-dialog > h2 {
+  margin-block-start: 0;
+}
+
+.tcl-confirm-dialog__warning {
+  padding: var(--notice-padding);
+
+  background: var(--notice-background);
+  color: var(--notice-text);
+
+  font-size: var(--font-size-small);
+  line-height: 1.65;
+}
+
+.tcl-confirm-dialog__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+
+  gap: var(--control-group-gap);
+  margin-block-start: var(--settings-group-gap);
+}
+
+@media (forced-colors: active) {
+  .tcl-confirm-dialog {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+
+  .tcl-confirm-dialog__warning {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}

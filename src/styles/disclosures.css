@@ -1,0 +1,75 @@
+:where(
+  .tcl-scene-editor__background,
+  .tcl-scene-editor__states,
+  .tcl-geometry-editor__details,
+  .tcl-text-editor__details,
+  .tcl-model-editor__paints,
+  .tcl-code-export__details
+) {
+  min-inline-size: 0;
+
+  padding: var(--settings-disclosure-padding);
+
+  border: 0;
+  border-radius: 0;
+
+  background: var(--surface-settings-disclosure);
+}
+
+:where(
+    .tcl-scene-editor__background,
+    .tcl-scene-editor__states,
+    .tcl-geometry-editor__details,
+    .tcl-text-editor__details,
+    .tcl-model-editor__paints,
+    .tcl-code-export__details
+  )
+  > summary {
+  cursor: pointer;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+:where(
+    .tcl-scene-editor__background,
+    .tcl-scene-editor__states,
+    .tcl-geometry-editor__details,
+    .tcl-text-editor__details,
+    .tcl-model-editor__paints,
+    .tcl-code-export__details
+  )[open]
+  > summary {
+  margin-block-end: var(--settings-disclosure-content-gap);
+}
+
+.tcl-disclosure-status {
+  display: inline;
+
+  margin-inline-start: var(--settings-disclosure-marker-gap);
+
+  color: var(--text-error);
+  font-size: var(--font-size-small);
+  font-weight: 600;
+}
+
+/*
+ * Background ColorField has its own legend.
+ * Keep it: the fieldset remains understandable independently.
+ */
+.tcl-scene-editor__background > .tcl-color-field {
+  margin-block-start: 0;
+}
+
+@media (forced-colors: active) {
+  :where(
+    .tcl-scene-editor__background,
+    .tcl-scene-editor__states,
+    .tcl-geometry-editor__details,
+    .tcl-text-editor__details,
+    .tcl-model-editor__paints,
+    .tcl-code-export__details
+  ) {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}

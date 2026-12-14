@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Text Contrast Lab — диагностика CSS</title>
+
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: system-ui, sans-serif;
+        line-height: 1.5;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        max-width: 1200px;
+        margin: auto;
+        padding: 24px;
+      }
+
+      h1 {
+        font-size: 26px;
+      }
+
+      button {
+        font: inherit;
+        padding: 10px 14px;
+        cursor: pointer;
+      }
+
+      button:disabled {
+        cursor: default;
+        opacity: 0.6;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+        margin-block: 20px;
+      }
+
+      .table-scroll {
+        overflow: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+
+      th,
+      td {
+        padding: 10px;
+        text-align: start;
+        border-bottom: 1px solid #888;
+        vertical-align: top;
+      }
+
+      th {
+        white-space: nowrap;
+      }
+
+      td {
+        font-variant-numeric: tabular-nums;
+      }
+
+      pre {
+        padding: 16px;
+        overflow: auto;
+        border: 1px solid #888;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font-size: 12px;
+      }
+
+      code {
+        overflow-wrap: anywhere;
+      }
+
+      .note {
+        max-width: 85ch;
+      }
+
+      /*
+     * Test elements remain connected to the document and participate
+     * in style resolution, but are not visible or interactive.
+     */
+      #probe-host {
+        position: absolute;
+        left: -100000px;
+        top: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        /*
+       * Invalid color declarations must not silently look like
+       * successful black/white output.
+       */
+        color: rgb(18 52 86);
+      }
+
+      #probe-host span {
+        display: block;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Text Contrast Lab — диагностика CSS</h1>
+
+    <p class="note">
+      Сравниваем фактическое выполнение CSS с независимым расчётом JS.
+      Подстановка переменных и @function проверяются исполнением, а не только
+      принятием синтаксиса.
+    </p>
+
+    <p class="note">
+      Стенд использует непрозрачные цвета sRGB. Дробные каналы добавлены
+      специально для исследования границы переключения. Это не измерение
+      читаемости.
+    </p>
+
+    <div class="actions">
+      <button id="run" type="button">Запустить проверки</button>
+      <button id="download" type="button" disabled>Скачать отчёт JSON</button>
+    </div>
+
+    <p id="status" role="status" aria-live="polite">
+      Проверки ещё не запущены.
+    </p>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Вариант</th>
+            <th>Модель</th>
+            <th>Принят синтаксис выражения</th>
+            <th>Чёрный / белый</th>
+            <th>Неожиданный цвет</th>
+            <th>Расхождения с JS</th>
+            <th>Из них около порога</th>
+          </tr>
+        </thead>
+        <tbody id="results"></tbody>
+      </table>
+    </div>
+
+    <details>
+      <summary>Как читать результат</summary>
+      <ul>
+        <li>
+          «Принят синтаксис» — результат CSS.supports() для развёрнутого
+          выражения. Это ещё не проверка вычисления.
+        </li>
+        <li>
+          «Чёрный / белый» — количество результатов, в которых все каналы и
+          alpha соответствуют одному из двух цветов.
+        </li>
+        <li>
+          Неожиданный цвет означает, что конструкция не дала требуемый бинарный
+          результат. Это может быть неподдерживаемое правило, недействительное
+          значение или ошибка вычисления.
+        </li>
+        <li>
+          Для обнаружения таких случаев используется родительский цвет #123456 и
+          явный fallback #FF00FF. Ни один не считается успешным результатом.
+        </li>
+        <li>
+          Для диагностики близостью к порогу считаем |S − T| ≤ 0.000001. Это
+          допуск отчёта, а не изменение правила выбора.
+        </li>
+        <li>
+          У @function отдельно не предполагается поддержка: работоспособность
+          определяется результатом вызова.
+        </li>
+        <li>
+          Совпадение на выборке не доказывает эквивалентность на всех возможных
+          значениях.
+        </li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>Контроль ошибочного CSS</summary>
+      <pre id="negative-results">Не выполнен.</pre>
+    </details>
+
+    <details>
+      <summary>Примеры ошибок и расхождений</summary>
+      <pre id="examples">Нет результатов.</pre>
+    </details>
+
+    <details>
+      <summary>Сгенерированные правила</summary>
+      <pre id="generated-css" translate="no"></pre>
+    </details>
+
+    <template id="result-row">
+      <tr>
+        <td data-cell="variant"></td>
+        <td data-cell="model"></td>
+        <td data-cell="syntax"></td>
+        <td data-cell="valid"></td>
+        <td data-cell="invalid"></td>
+        <td data-cell="mismatches"></td>
+        <td data-cell="boundary"></td>
+      </tr>
+    </template>
+
+    <div id="probe-host" aria-hidden="true" translate="no"></div>
+
+    <script type="module">
+      const $ = (selector) => document.querySelector(selector);
+
+      const runButton = $("#run");
+      const downloadButton = $("#download");
+      const status = $("#status");
+      const host = $("#probe-host");
+
+      const BOUNDARY_TOLERANCE = 1e-6;
+      const MAX_EXAMPLES_PER_RESULT = 3;
+
+      const models = [
+        {
+          id: "original",
+          name: "Исходные веса, T = 0.5",
+          weights: [1, 1.6, 0.4],
+          threshold: 0.5,
+          exponent: 1,
+        },
+        {
+          id: "power",
+          name: "Исходные веса, γ = 2.4",
+          weights: [1, 1.6, 0.4],
+          threshold: 0.5,
+          exponent: 2.4,
+        },
+        {
+          id: "threshold-zero",
+          name: "Нижний порог T = 0",
+          weights: [1, 1.6, 0.4],
+          threshold: 0,
+          exponent: 1,
+        },
+        {
+          id: "threshold-one",
+          name: "Верхний порог T = 1",
+          weights: [1, 1.6, 0.4],
+          threshold: 1,
+          exponent: 1,
+        },
+        {
+          id: "single-channel",
+          name: "Только R, γ = 0.2",
+          weights: [1, 0, 0],
+          threshold: 0.5,
+          exponent: 0.2,
+        },
+        {
+          id: "high-power",
+          name: "Равные веса, γ = 5",
+          weights: [1, 1, 1],
+          threshold: 0.5,
+          exponent: 5,
+        },
+      ];
+
+      const variants = [
+        {
+          id: "direct-down",
+          name: "Прямое выражение · down",
+          mode: "direct",
+          step: "down",
+        },
+        {
+          id: "direct-up",
+          name: "Прямое выражение · up",
+          mode: "direct",
+          step: "up",
+        },
+        {
+          id: "channel-down",
+          name: "Переменная канала · down",
+          mode: "channel",
+          step: "down",
+        },
+        {
+          id: "channel-up",
+          name: "Переменная канала · up",
+          mode: "channel",
+          step: "up",
+        },
+        {
+          id: "score-down",
+          name: "Переменные оценки и канала · down",
+          mode: "score",
+          step: "down",
+        },
+        {
+          id: "score-up",
+          name: "Переменные оценки и канала · up",
+          mode: "score",
+          step: "up",
+        },
+        {
+          id: "function-up",
+          name: "@function · up",
+          mode: "function",
+          step: "up",
+        },
+      ];
+
+      let report = null;
+      let testStyle = null;
+
+      function nextFrame() {
+        return new Promise((resolve) => requestAnimationFrame(resolve));
+      }
+
+      function createRandom(seed) {
+        let state = seed >>> 0;
+
+        return () => {
+          state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+          return state / 4294967296;
+        };
+      }
+
+      function score(rgb, model) {
+        const sum = model.weights.reduce((a, b) => a + b, 0);
+
+        return (
+          rgb.reduce(
+            (result, channel, index) =>
+              result + model.weights[index] * (channel / 255) ** model.exponent,
+            0,
+          ) / sum
+        );
+      }
+
+      function expectedInk(rgb, model) {
+        return score(rgb, model) < model.threshold ? "white" : "black";
+      }
+
+      function scoreExpression(model) {
+        const terms = model.weights.flatMap((weight, index) => {
+          if (weight === 0) return [];
+
+          const channel = "rgb"[index];
+          const value =
+            model.exponent === 1
+              ? channel
+              : `pow(${channel}, ${model.exponent})`;
+
+          return [weight === 1 ? value : `${weight} * ${value}`];
+        });
+
+        /*
+         * Keep the denominator as an explicit sum.
+         * Do not introduce rounded normalized coefficients.
+         */
+        const denominator = model.weights
+          .filter((weight) => weight !== 0)
+          .join(" + ");
+
+        return `(${terms.join(" + ")}) / (${denominator})`;
+      }
+
+      function channelExpression(scoreValue, threshold, step) {
+        if (step === "down") {
+          return `calc(1 - clamp(0, round(down, (${scoreValue}) - ${threshold} + 1, 1), 1))`;
+        }
+
+        return `clamp(0, round(up, ${threshold} - (${scoreValue}), 1), 1)`;
+      }
+
+      function relativeColor(background, channel) {
+        return `color(from ${background} srgb ${channel} ${channel} ${channel} / 1)`;
+      }
+
+      function createRule(model, variant, className) {
+        const scoreValue = scoreExpression(model);
+        const directChannel = channelExpression(
+          scoreValue,
+          model.threshold,
+          variant.step,
+        );
+
+        const supportValue = relativeColor("red", directChannel);
+        const declarations = [];
+
+        let output;
+
+        if (variant.mode === "direct") {
+          output = relativeColor("var(--probe-bg)", directChannel);
+        } else if (variant.mode === "channel") {
+          declarations.push(`--probe-channel: ${directChannel};`);
+          output = relativeColor("var(--probe-bg)", "var(--probe-channel)");
+        } else if (variant.mode === "score") {
+          declarations.push(`--probe-score: calc(${scoreValue});`);
+          declarations.push(
+            `--probe-channel: ${channelExpression(
+              "var(--probe-score)",
+              model.threshold,
+              variant.step,
+            )};`,
+          );
+
+          output = relativeColor("var(--probe-bg)", "var(--probe-channel)");
+        } else {
+          const functionName = `--tcl-probe-${className}`;
+
+          const functionRule = `
+          @function ${functionName}(--bg) {
+            result: ${relativeColor("var(--bg)", directChannel)};
+          }
+        `;
+
+          return {
+            syntax: CSS.supports("color", supportValue),
+            css: `
+            ${functionRule}
+
+            .${className} {
+              color: #ff00ff;
+              color: ${functionName}(var(--probe-bg));
+            }
+          `,
+          };
+        }
+
+        declarations.push(`color: ${output};`);
+
+        return {
+          syntax: CSS.supports("color", supportValue),
+          css: `
+          .${className} {
+            color: #ff00ff;
+          }
+
+          @supports (color: ${supportValue}) {
+            .${className} {
+              ${declarations.join("\n")}
+            }
+          }
+        `,
+        };
+      }
+
+      function makeSamples(model) {
+        const samples = [
+          [0, 0, 0],
+          [255, 255, 255],
+          [128, 128, 128],
+          [255, 0, 0],
+          [0, 255, 0],
+          [0, 0, 255],
+          [255, 255, 0],
+          [0, 255, 255],
+          [255, 0, 255],
+          [32, 128, 223],
+          [223, 32, 128],
+          [179, 102, 25],
+        ];
+
+        for (let value = 0; value <= 255; value += 17) {
+          samples.push([value, value, value]);
+        }
+
+        const random = createRandom(901);
+
+        for (let index = 0; index < 80; index++) {
+          samples.push([
+            Math.floor(random() * 256),
+            Math.floor(random() * 256),
+            Math.floor(random() * 256),
+          ]);
+        }
+
+        /*
+         * Any normalized gray x has score x^gamma.
+         * Include an analytically located boundary and its neighbours.
+         */
+        const grayBoundary = model.threshold ** (1 / model.exponent);
+
+        for (const offset of [-1e-7, -1e-10, 0, 1e-10, 1e-7]) {
+          const value = Math.max(0, Math.min(1, grayBoundary + offset)) * 255;
+
+          samples.push([value, value, value]);
+        }
+
+        /*
+         * Locate additional boundary points by solving for the channel
+         * with the largest nonzero weight.
+         */
+        const sum = model.weights.reduce((a, b) => a + b, 0);
+        const weights = model.weights.map((value) => value / sum);
+        const axis = weights.indexOf(Math.max(...weights));
+
+        for (let index = 0; index < 40; index++) {
+          const values = [random(), random(), random()];
+
+          const rest = values.reduce(
+            (result, value, channel) =>
+              channel === axis
+                ? result
+                : result + weights[channel] * value ** model.exponent,
+            0,
+          );
+
+          const powered = (model.threshold - rest) / weights[axis];
+
+          if (powered < 0 || powered > 1) continue;
+
+          const boundary = powered ** (1 / model.exponent);
+
+          for (const offset of [-1e-7, 0, 1e-7]) {
+            const sample = [...values];
+
+            sample[axis] = Math.max(0, Math.min(1, boundary + offset));
+
+            samples.push(sample.map((value) => value * 255));
+          }
+        }
+
+        return samples;
+      }
+
+      /*
+       * Canvas conversion is used only to classify opaque black/white
+       * and sentinel colors in this sRGB diagnostic.
+       */
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = 1;
+
+      const context = canvas.getContext("2d", {
+        willReadFrequently: true,
+      });
+
+      function readResult(element) {
+        const computed = getComputedStyle(element).color;
+
+        context.clearRect(0, 0, 1, 1);
+        context.fillStyle = "#abcdef";
+        context.fillStyle = computed;
+        context.fillRect(0, 0, 1, 1);
+
+        const rgba = Array.from(context.getImageData(0, 0, 1, 1).data);
+
+        let ink = null;
+
+        if (rgba[3] === 255 && rgba.slice(0, 3).every((value) => value === 0)) {
+          ink = "black";
+        } else if (
+          rgba[3] === 255 &&
+          rgba.slice(0, 3).every((value) => value === 255)
+        ) {
+          ink = "white";
+        }
+
+        return { computed, rgba, ink };
+      }
+
+      function renderResult(result) {
+        const fragment = $("#result-row").content.cloneNode(true);
+
+        const values = {
+          variant: result.variantName,
+          model: result.modelName,
+          syntax: result.syntax ? "Да" : "Нет",
+          valid: `${result.valid} / ${result.total}`,
+          invalid: result.invalid,
+          mismatches: result.mismatches,
+          boundary: result.boundaryMismatches,
+        };
+
+        for (const [key, value] of Object.entries(values)) {
+          fragment.querySelector(`[data-cell="${key}"]`).textContent =
+            String(value);
+        }
+
+        $("#results").append(fragment);
+      }
+
+      function negativeControls() {
+        const cases = [
+          {
+            name: "Отсутствующая переменная",
+            value: "var(--missing-probe-color)",
+          },
+          {
+            name: "Неизвестный канал",
+            value: "color(from red srgb calc(y) 0 0)",
+          },
+        ];
+
+        return cases.map((test) => {
+          const element = document.createElement("span");
+          element.textContent = "x";
+          element.style.color = test.value;
+
+          host.append(element);
+          const actual = readResult(element);
+          element.remove();
+
+          return {
+            name: test.name,
+            value: test.value,
+            actual,
+            passed: actual.ink === null,
+          };
+        });
+      }
+
+      async function run() {
+        runButton.disabled = true;
+        downloadButton.disabled = true;
+
+        $("#results").replaceChildren();
+        $("#examples").textContent = "";
+        host.replaceChildren();
+        testStyle?.remove();
+
+        report = {
+          reportVersion: 1,
+          suiteVersion: "css-model-probe-1",
+          createdAt: new Date().toISOString(),
+          environment: {
+            userAgent: navigator.userAgent,
+            devicePixelRatio: window.devicePixelRatio,
+          },
+          policy: {
+            boundaryTolerance: BOUNDARY_TOLERANCE,
+            expectedRule: "S < T => white; S >= T => black",
+            input: "opaque sRGB; includes fractional boundary probes",
+          },
+          negativeControls: [],
+          results: [],
+        };
+
+        try {
+          if (!context) {
+            throw new Error("Canvas 2D недоступен для чтения результатов.");
+          }
+
+          const configurations = [];
+          const rules = [];
+
+          for (const model of models) {
+            for (const variant of variants) {
+              const className = `case-${configurations.length}`;
+              const rule = createRule(model, variant, className);
+
+              configurations.push({
+                model,
+                variant,
+                className,
+                syntax: rule.syntax,
+              });
+
+              rules.push(rule.css);
+            }
+          }
+
+          testStyle = document.createElement("style");
+          testStyle.textContent = rules.join("\n");
+          document.head.append(testStyle);
+
+          $("#generated-css").textContent = testStyle.textContent;
+
+          report.negativeControls = negativeControls();
+          $("#negative-results").textContent = JSON.stringify(
+            report.negativeControls,
+            null,
+            2,
+          );
+
+          if (report.negativeControls.some((test) => !test.passed)) {
+            throw new Error(
+              "Не прошёл контроль ошибочного CSS. Основным результатам доверять нельзя.",
+            );
+          }
+
+          for (
+            let configIndex = 0;
+            configIndex < configurations.length;
+            configIndex++
+          ) {
+            const config = configurations[configIndex];
+            const samples = makeSamples(config.model);
+
+            status.textContent =
+              `Проверка ${configIndex + 1} / ${configurations.length}: ` +
+              `${config.variant.name}; ${config.model.name}`;
+
+            const fragment = document.createDocumentFragment();
+
+            const refs = samples.map((sample) => {
+              const element = document.createElement("span");
+
+              element.className = config.className;
+              element.textContent = "x";
+              element.style.setProperty(
+                "--probe-bg",
+                `rgb(${sample.join(" ")})`,
+              );
+
+              fragment.append(element);
+
+              return { sample, element };
+            });
+
+            host.append(fragment);
+
+            const result = {
+              variant: config.variant.id,
+              variantName: config.variant.name,
+              model: config.model,
+              modelName: config.model.name,
+              syntax: config.syntax,
+              total: samples.length,
+              valid: 0,
+              invalid: 0,
+              mismatches: 0,
+              boundaryMismatches: 0,
+              examples: [],
+            };
+
+            /*
+             * Read styles in a batch, without alternating DOM mutations
+             * and style reads for every individual sample.
+             */
+            for (const { sample, element } of refs) {
+              const actual = readResult(element);
+              const expected = expectedInk(sample, config.model);
+              const value = score(sample, config.model);
+              const distance = Math.abs(value - config.model.threshold);
+
+              if (actual.ink === null) {
+                result.invalid++;
+              } else {
+                result.valid++;
+
+                if (actual.ink !== expected) {
+                  result.mismatches++;
+
+                  if (distance <= BOUNDARY_TOLERANCE) {
+                    result.boundaryMismatches++;
+                  }
+                }
+              }
+
+              if (
+                (actual.ink === null || actual.ink !== expected) &&
+                result.examples.length < MAX_EXAMPLES_PER_RESULT
+              ) {
+                result.examples.push({
+                  inputRGB: sample,
+                  score: value,
+                  thresholdDistance: distance,
+                  expected,
+                  actual,
+                });
+              }
+            }
+
+            host.replaceChildren();
+            report.results.push(result);
+            renderResult(result);
+
+            await nextFrame();
+          }
+
+          const examples = report.results
+            .filter((result) => result.examples.length > 0)
+            .map((result) => ({
+              variant: result.variantName,
+              model: result.modelName,
+              examples: result.examples,
+            }));
+
+          $("#examples").textContent = examples.length
+            ? JSON.stringify(examples, null, 2)
+            : "На этой выборке ошибок и расхождений не обнаружено.";
+
+          status.textContent =
+            "Готово. Скачайте отчёт. Неподдерживаемые варианты " +
+            "не означают ошибку всего приложения.";
+
+          downloadButton.disabled = false;
+        } catch (error) {
+          report.error = String(error);
+          status.textContent = String(error);
+          downloadButton.disabled = false;
+        } finally {
+          host.replaceChildren();
+          runButton.disabled = false;
+        }
+      }
+
+      runButton.addEventListener("click", () => {
+        void run();
+      });
+
+      downloadButton.addEventListener("click", () => {
+        if (!report) return;
+
+        const blob = new Blob([JSON.stringify(report, null, 2)], {
+          type: "application/json",
+        });
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "text-contrast-lab-css-diagnostics.json";
+
+        document.body.append(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+    </script>
+  </body>
+</html>

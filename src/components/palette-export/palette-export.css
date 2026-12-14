@@ -1,0 +1,192 @@
+.tcl-palette-export-host {
+  inline-size: min(
+    var(--page-content-max),
+    calc(100% - 2 * var(--page-gutter))
+  );
+
+  min-inline-size: 0;
+
+  margin-block-start: var(--settings-group-gap, 1.5rem);
+  margin-inline: auto;
+}
+
+.tcl-palette-export {
+  min-inline-size: 0;
+
+  padding: var(--panel-padding);
+
+  border: 0;
+  border-radius: 0;
+
+  background: var(--surface-panel);
+  color: var(--text-primary);
+}
+
+.tcl-palette-export > summary {
+  cursor: pointer;
+
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.tcl-palette-export[open] > summary {
+  margin-block-end: var(--settings-disclosure-content-gap);
+}
+
+.tcl-palette-export > .fields {
+  margin-block-start: var(--settings-group-gap, 1.5rem);
+}
+
+.tcl-palette-export > .check {
+  margin-block-start: var(--field-group-gap, 1rem);
+}
+
+.tcl-palette-export > .tcl-export-keys {
+  margin-block: var(--settings-group-gap, 1.5rem);
+}
+
+.tcl-palette-export > .tcl-palette-export__actions {
+  margin-block-start: var(--field-group-gap, 1rem);
+}
+
+.tcl-palette-export__status {
+  min-block-size: 1.6em;
+  margin-block: var(--space-3, 0.75rem);
+
+  font-size: var(--font-size-small, 0.8125rem);
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+.tcl-palette-export__diagnostics {
+  min-inline-size: 0;
+  margin-block: var(--field-group-gap, 1rem);
+
+  font-size: var(--font-size-small, 0.8125rem);
+  line-height: 1.6;
+}
+
+.tcl-palette-export__diagnostics > summary {
+  font-weight: 600;
+}
+
+.tcl-palette-export__diagnostics ul {
+  padding-inline-start: 1.5rem;
+}
+
+.tcl-palette-export__diagnostics li {
+  margin-block: var(--field-gap, 0.5rem);
+  overflow-wrap: anywhere;
+}
+
+.tcl-palette-export__diagnostics code {
+  font-size: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.tcl-palette-export__navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: var(--control-group-gap, 0.75rem);
+}
+
+.tcl-palette-export > .tcl-palette-export__artifact {
+  margin-block-start: var(--field-group-gap, 1rem);
+}
+
+.tcl-palette-export [hidden] {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  .tcl-palette-export {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}
+
+/*
+ * Match the existing settings hierarchy:
+ * panel surface outside, disclosure surface inside.
+ */
+.tcl-palette-export .tcl-export-keys,
+.tcl-palette-export .tcl-palette-export__diagnostics,
+.tcl-palette-export .tcl-export-mapping > details,
+.tcl-palette-export .tcl-palette-export__example {
+  min-inline-size: 0;
+
+  padding: var(--settings-disclosure-padding);
+
+  border: 0;
+  border-radius: 0;
+
+  background: var(--surface-settings-disclosure);
+  color: var(--text-primary);
+}
+
+.tcl-palette-export .tcl-export-keys > summary,
+.tcl-palette-export .tcl-palette-export__diagnostics > summary,
+.tcl-palette-export .tcl-export-mapping > details > summary,
+.tcl-palette-export .tcl-palette-export__example > summary {
+  cursor: pointer;
+
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.tcl-palette-export .tcl-export-keys[open] > summary,
+.tcl-palette-export .tcl-palette-export__diagnostics[open] > summary,
+.tcl-palette-export .tcl-export-mapping > details[open] > summary,
+.tcl-palette-export .tcl-palette-export__example[open] > summary {
+  margin-block-end: var(--settings-disclosure-content-gap);
+}
+
+.tcl-export-mapping > .hint {
+  margin-block: 0;
+}
+
+@media (forced-colors: active) {
+  .tcl-palette-export .tcl-export-keys,
+  .tcl-palette-export .tcl-palette-export__diagnostics,
+  .tcl-palette-export .tcl-export-mapping > details,
+  .tcl-palette-export .tcl-palette-export__example {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}
+
+.tcl-palette-export__purpose {
+  inline-size: fit-content;
+  max-inline-size: 100%;
+
+  margin-block: var(--settings-group-gap, 1.5rem);
+}
+
+.tcl-palette-export__fixed {
+  min-inline-size: 0;
+}
+
+.tcl-palette-export__fixed > .fields {
+  margin-block-start: var(--settings-group-gap, 1.5rem);
+}
+
+.tcl-palette-export__fixed > .check {
+  margin-block-start: var(--field-group-gap, 1rem);
+}
+
+.tcl-palette-export__fixed > .tcl-export-keys {
+  margin-block: var(--settings-group-gap, 1.5rem);
+}
+
+.tcl-palette-export__fixed > .tcl-palette-export__actions {
+  margin-block-start: var(--field-group-gap, 1rem);
+}
+
+.tcl-palette-export__fixed > .tcl-palette-export__artifact {
+  margin-block-start: var(--field-group-gap, 1rem);
+}

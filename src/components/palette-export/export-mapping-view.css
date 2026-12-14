@@ -1,0 +1,77 @@
+.tcl-export-mapping {
+  display: grid;
+  gap: var(--field-group-gap, 1rem);
+
+  min-inline-size: 0;
+}
+
+.tcl-export-mapping > details {
+  min-inline-size: 0;
+}
+
+.tcl-export-mapping > details > summary {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.tcl-export-mapping > details[open] > summary {
+  margin-block-end: var(--field-group-gap, 1rem);
+}
+
+.tcl-export-mapping > details > ol {
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+
+  font-size: var(--font-size-small, 0.8125rem);
+  line-height: 1.6;
+}
+
+.tcl-export-mapping > details > ol > li {
+  min-inline-size: 0;
+
+  padding-block: var(--field-group-gap, 1rem);
+
+  border-block-end: 1px solid var(--control-border);
+
+  overflow-wrap: anywhere;
+}
+
+.tcl-export-mapping p {
+  margin-block: 0 var(--space-1, 0.25rem);
+}
+
+.tcl-export-mapping__name {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.tcl-export-mapping code {
+  font-size: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.tcl-export-mapping li > ul {
+  margin-block: var(--field-gap, 0.5rem) 0;
+  padding-inline-start: 1.5rem;
+}
+
+.tcl-export-mapping__navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: var(--control-group-gap, 0.75rem);
+  margin-block-start: var(--field-group-gap, 1rem);
+
+  font-size: var(--font-size-small, 0.8125rem);
+  line-height: 1.6;
+}
+
+.tcl-export-mapping [hidden] {
+  display: none;
+}

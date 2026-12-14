@@ -1,0 +1,40 @@
+tcl-local-font-picker {
+  display: block;
+  min-inline-size: 0;
+}
+
+.tcl-local-font-picker__heading {
+  margin: var(--settings-group-gap, 1.5rem) 0 var(--field-group-gap, 1rem);
+
+  color: var(--text-primary);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.tcl-local-font-picker__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: var(--control-group-gap, 0.75rem);
+  margin-block-start: var(--field-group-gap, 1rem);
+}
+
+.tcl-local-font-picker__resource {
+  min-block-size: 1.6em;
+  margin-block: var(--field-gap, 0.5rem);
+
+  color: var(--text-secondary);
+  font-size: var(--font-size-small, 0.8125rem);
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+.tcl-local-font-picker__error {
+  margin-block: var(--field-gap, 0.5rem);
+
+  color: var(--text-error);
+  font-size: var(--font-size-small, 0.8125rem);
+  line-height: 1.6;
+}

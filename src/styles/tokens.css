@@ -1,0 +1,68 @@
+:root {
+  --page-content-max: 72rem;
+
+  --page-gutter: var(--space-5);
+  --page-padding-block: var(--space-6);
+
+  --section-gap: var(--space-7);
+
+  --panel-padding: var(--space-5);
+  --panel-heading-gap: var(--space-4);
+
+  --settings-group-gap: var(--space-5);
+
+  --settings-disclosure-padding: var(--space-4);
+  --settings-disclosure-content-gap: var(--space-4);
+  --settings-disclosure-marker-gap: var(--space-3);
+
+  --field-gap: var(--space-2);
+  --field-group-gap: var(--space-4);
+  --field-group-heading-gap: var(--space-3);
+
+  --control-group-gap: var(--space-3);
+
+  --control-padding-block: var(--space-2);
+  --control-padding-inline: var(--space-3);
+  --control-min-size: 2.75rem;
+  --control-radius: var(--radius-small);
+
+  --comparison-viewport-padding: var(--space-4);
+  --comparison-column-gap: var(--space-4);
+  --comparison-heading-gap: var(--space-4);
+  --comparison-heading-padding: var(--space-3);
+  --comparison-information-gap: var(--space-3);
+  --comparison-information-padding: var(--space-3);
+  --comparison-summary-gap: var(--space-3);
+
+  /* Пространство на подложке вокруг компонента. */
+  --scene-inner-padding: var(--space-4);
+  --scene-compact-component-space: var(--space-6);
+  --scene-min-height: 12rem;
+
+  --notice-padding: var(--space-3) var(--space-4);
+
+  --feedback-padding: var(--space-2) var(--space-3);
+  --feedback-reserved-size: 2.5rem;
+  --status-marker-gap: var(--space-2);
+
+  --code-padding: var(--space-4);
+  --code-max-size: 32rem;
+
+  --dialog-padding: var(--space-5);
+  --dialog-radius: var(--radius-medium);
+
+  --focus-width: 3px;
+  --focus-offset: 3px;
+}
+
+@media (max-width: 40rem) {
+  :root {
+    --page-gutter: var(--space-3);
+    --page-padding-block: var(--space-5);
+
+    --section-gap: var(--space-6);
+    --panel-padding: var(--space-4);
+
+    --comparison-viewport-padding: var(--space-2);
+  }
+}

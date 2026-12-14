@@ -1,0 +1,41 @@
+.tcl-palette-application {
+  display: grid;
+  gap: var(--field-group-gap, 1rem);
+
+  min-inline-size: 0;
+  margin-block-start: var(--settings-group-gap, 1.5rem);
+}
+
+.tcl-palette-application > p {
+  margin-block: 0;
+}
+
+.tcl-palette-application__status,
+.tcl-palette-application__differences {
+  font-size: var(--font-size-small, 0.8125rem);
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+/*
+ * StatusView retains its child spans when empty.
+ * Absence of data-status-tone identifies an empty presentation.
+ *
+ * Keep the live-region connected without a permanent blank row.
+ */
+.tcl-palette-application__status:not([data-status-tone]) {
+  position: absolute;
+
+  inline-size: 1px;
+  block-size: 1px;
+
+  overflow: hidden;
+  clip-path: inset(50%);
+
+  white-space: nowrap;
+}
+
+.tcl-palette-application [hidden] {
+  display: none;
+}

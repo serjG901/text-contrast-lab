@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Text Contrast Lab — CSS diagnostics v2</title>
+
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: system-ui, sans-serif;
+        line-height: 1.6;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        max-width: 1400px;
+        margin: auto;
+        padding: 24px;
+      }
+
+      h1 {
+        font-size: 26px;
+      }
+
+      button {
+        padding: 10px 14px;
+        font: inherit;
+        cursor: pointer;
+      }
+
+      button:disabled {
+        cursor: default;
+        opacity: 0.6;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-block: 20px;
+      }
+
+      .scroll {
+        overflow: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+      }
+
+      th,
+      td {
+        padding: 9px;
+        border-bottom: 1px solid #888;
+        text-align: start;
+        vertical-align: top;
+        font-variant-numeric: tabular-nums;
+      }
+
+      th {
+        white-space: nowrap;
+      }
+
+      details {
+        margin-block: 20px;
+      }
+
+      summary {
+        cursor: pointer;
+      }
+
+      pre {
+        max-height: 600px;
+        padding: 16px;
+        overflow: auto;
+        border: 1px solid #888;
+        font-size: 12px;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+
+      .note {
+        max-width: 90ch;
+      }
+
+      #probe-host {
+        position: absolute;
+        top: 0;
+        left: -100000px;
+        visibility: hidden;
+        pointer-events: none;
+
+        color: rgb(18 52 86);
+      }
+
+      #probe-host span {
+        display: block;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>CSS diagnostics v2</h1>
+
+    <p class="note">
+      Обычные цвета и искусственные граничные значения проверяются отдельно.
+      Читаем вычисленные цветовые координаты без Canvas. У JS и CSS нет заранее
+      назначенного статуса безусловного эталона.
+    </p>
+
+    <div class="actions">
+      <button id="run" type="button">Запустить</button>
+      <button id="download" type="button" disabled>Скачать JSON</button>
+    </div>
+
+    <p id="status" role="status" aria-live="polite">Проверки не запущены.</p>
+
+    <p id="function-status"></p>
+
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Модель</th>
+            <th>Выборка</th>
+            <th>Вариант</th>
+            <th>Всего</th>
+            <th>Неожиданный / нечитаемый результат</th>
+            <th>≠ JS</th>
+            <th>Вне допуска</th>
+            <th>≠ прямому варианту того же типа</th>
+            <th>≠ direct-up</th>
+          </tr>
+        </thead>
+        <tbody id="results"></tbody>
+      </table>
+    </div>
+
+    <details>
+      <summary>Как читать</summary>
+      <ul>
+        <li>
+          Обычная выборка: опорные цвета, все 256 нейтральных серых и 512
+          воспроизводимых RGB-цветов.
+        </li>
+        <li>
+          Граничная выборка содержит одинаковые для всех браузеров заранее
+          записанные дробные значения.
+        </li>
+        <li>
+          «Вне допуска» означает |S − T| &gt; 0.000001. Допуск используется
+          только в отчёте и не меняет модель.
+        </li>
+        <li>
+          Сравнение с прямым вариантом выявляет различия, которые появились
+          после выноса выражения в переменные или функцию.
+        </li>
+        <li>
+          Сравнение с direct-up также показывает различия двух пороговых
+          выражений.
+        </li>
+        <li>
+          Если браузер вернул неизвестный стенду формат вычисленного цвета,
+          результат считается нечитаемым, а не ошибочным автоматически.
+        </li>
+        <li>
+          Сериализация getComputedStyle() тоже имеет ограниченную точность. Это
+          не доступ к внутренним числам движка.
+        </li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>Служебные проверки</summary>
+      <pre id="controls"></pre>
+    </details>
+
+    <details>
+      <summary>Примеры расхождений</summary>
+      <pre id="examples"></pre>
+    </details>
+
+    <details>
+      <summary>Сгенерированный CSS</summary>
+      <pre id="generated-css" translate="no"></pre>
+    </details>
+
+    <template id="result-row">
+      <tr>
+        <td data-key="model"></td>
+        <td data-key="group"></td>
+        <td data-key="variant"></td>
+        <td data-key="total"></td>
+        <td data-key="invalid"></td>
+        <td data-key="mismatches"></td>
+        <td data-key="outside"></td>
+        <td data-key="representationDifferences"></td>
+        <td data-key="directUpDifferences"></td>
+      </tr>
+    </template>
+
+    <div id="probe-host" aria-hidden="true" translate="no"></div>
+
+    <script type="module" src="./css-model-v2.js"></script>
+  </body>
+</html>

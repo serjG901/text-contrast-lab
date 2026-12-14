@@ -1,0 +1,88 @@
+.tcl-palette-settings {
+  display: grid;
+  gap: var(--field-group-gap, 1rem);
+
+  min-inline-size: 0;
+}
+
+.tcl-palette-settings > p {
+  margin-block: 0;
+}
+
+.tcl-palette-settings > .field {
+  justify-self: start;
+  inline-size: min(100%, 24rem);
+}
+
+.tcl-palette-settings__stage,
+.tcl-palette-settings__feedback {
+  font-size: var(--font-size-small, 0.8125rem);
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+.tcl-palette-settings__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: var(--control-group-gap, 0.75rem);
+  margin-block-start: var(--field-group-gap, 1rem);
+}
+
+.tcl-palette-settings__import {
+  min-inline-size: 0;
+
+  margin-block-end: var(--field-group-gap, 1rem);
+  padding: var(--settings-disclosure-padding);
+
+  border: 0;
+  border-radius: 0;
+
+  background: var(--surface-settings-disclosure);
+}
+
+.tcl-palette-settings__import > summary {
+  cursor: pointer;
+
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.tcl-palette-settings__import[open] > summary {
+  margin-block-end: var(--settings-disclosure-content-gap);
+}
+
+.tcl-palette-settings [hidden] {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  .tcl-palette-settings__import {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}
+
+/*
+ * No reserved area for reset/clear success messages.
+ * An empty connected live-region takes no grid space.
+ * A technical error may grow naturally without clipping.
+ */
+.tcl-palette-settings > .tcl-palette-settings__feedback:empty {
+  display: none;
+}
+
+.tcl-palette-settings
+  > .tcl-palette-settings__feedback:not([data-status-tone]) {
+  position: absolute;
+
+  inline-size: 1px;
+  block-size: 1px;
+
+  overflow: hidden;
+  clip-path: inset(50%);
+
+  white-space: nowrap;
+}

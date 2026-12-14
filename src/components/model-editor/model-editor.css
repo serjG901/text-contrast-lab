@@ -1,0 +1,46 @@
+tcl-model-editor {
+  display: block;
+}
+
+.tcl-model-editor__formula {
+  margin-block: var(--settings-group-gap, 1.5rem);
+
+  color: var(--text-primary);
+  line-height: 1.75;
+
+  overflow-wrap: anywhere;
+}
+
+.tcl-model-editor__error {
+  margin-block: var(--field-gap, 0.5rem);
+
+  color: var(--text-error);
+  font-size: var(--font-size-small, 0.8125rem);
+  line-height: 1.6;
+}
+
+.tcl-model-editor__paints {
+  margin-block: var(--settings-group-gap, 1.5rem);
+}
+
+.tcl-model-editor__paints > summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.tcl-model-editor__paint-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+
+  gap: var(--settings-group-gap, 1.5rem);
+  margin-block: var(--field-group-gap, 1rem);
+}
+
+.tcl-model-editor__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: var(--control-group-gap, 0.75rem);
+  margin-block-start: var(--settings-group-gap, 1.5rem);
+}

@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta name="color-scheme" content="light dark" />
+
+    <meta
+      name="description"
+      content="Explore text color selection, compare models and export CSS."
+    />
+
+    <title>Text Contrast Lab</title>
+
+    <style>
+      html[data-startup="loading"] .app-header,
+      html[data-startup="loading"] .app-main,
+      html[data-startup="loading"] .app-footer,
+      html[data-startup="loading"] .skip-link,
+      html[data-startup="error"] .app-header,
+      html[data-startup="error"] .app-main,
+      html[data-startup="error"] .app-footer,
+      html[data-startup="error"] .skip-link {
+        visibility: hidden;
+      }
+
+      .startup-status {
+        margin: 0;
+        padding: 1.5rem;
+
+        font-family: system-ui, sans-serif;
+        line-height: 1.6;
+      }
+
+      .startup-status p {
+        margin-block: 0 1rem;
+      }
+
+      .startup-status button {
+        min-block-size: 2.75rem;
+        padding: 0.5rem 0.75rem;
+
+        font: inherit;
+        cursor: pointer;
+      }
+
+      .startup-status[hidden] {
+        display: none;
+      }
+    </style>
+
+    <script>
+      (() => {
+        const root = document.documentElement;
+        root.dataset.startup = "loading";
+
+        let state = "loading";
+        let slow = false;
+
+        const languages = navigator.languages?.length
+          ? navigator.languages
+          : [navigator.language];
+
+        let language = "en";
+
+        for (const candidate of languages) {
+          const primary = candidate.toLowerCase().split("-")[0];
+
+          if (primary === "ru" || primary === "en") {
+            language = primary;
+            break;
+          }
+        }
+
+        try {
+          const saved = window.localStorage.getItem("tcl-language");
+
+          if (saved === "ru" || saved === "en") {
+            language = saved;
+          }
+        } catch {
+          /* Startup feedback must work without storage. */
+        }
+
+        const messages =
+          language === "ru"
+            ? {
+                loading: "Запускаем Text Contrast Lab…",
+                failed:
+                  "Не удалось запустить Text Contrast Lab. Попробуйте обновить страницу. Если ошибка повторяется, проверьте подключение и консоль браузера.",
+                slow: "Запуск занимает больше времени, чем обычно. Можно подождать или обновить страницу.",
+                retry: "Обновить страницу",
+              }
+            : {
+                loading: "Starting Text Contrast Lab…",
+                failed:
+                  "Text Contrast Lab could not start. Try reloading the page. If the problem persists, check your connection and the browser console.",
+                slow: "Startup is taking longer than usual. You can wait or reload the page.",
+                retry: "Reload page",
+              };
+
+        function renderStatus() {
+          const status = document.getElementById("startup-status");
+          const text = document.getElementById("startup-message");
+          const retry = document.getElementById("startup-retry");
+
+          if (!status || !text || !retry) return;
+
+          const waiting = state === "loading";
+          const failed = state === "error";
+
+          status.hidden = !waiting && !failed;
+          status.setAttribute("aria-busy", String(waiting));
+
+          text.textContent = failed
+            ? messages.failed
+            : waiting
+              ? slow
+                ? messages.slow
+                : messages.loading
+              : "";
+
+          retry.textContent = messages.retry;
+          retry.hidden = !failed && !(waiting && slow);
+        }
+
+        function cleanup() {
+          clearTimeout(slowTimer);
+
+          window.removeEventListener("error", onError, true);
+          window.removeEventListener("tcl-startup-ready", onReady);
+          window.removeEventListener("tcl-startup-error", onFailure);
+        }
+
+        function onReady() {
+          if (state !== "loading") return;
+
+          state = "ready";
+          root.dataset.startup = "ready";
+
+          cleanup();
+          renderStatus();
+        }
+
+        function onFailure() {
+          if (state !== "loading") return;
+
+          state = "error";
+          root.dataset.startup = "error";
+
+          cleanup();
+          renderStatus();
+        }
+
+        function onError(event) {
+          /*
+           * Resource errors do not normally bubble.
+           * Capture observes a failure of the entry script.
+           */
+          const entryResourceFailed =
+            event.target instanceof HTMLScriptElement &&
+            event.target.id === "app-entry";
+
+          /*
+           * Includes parse errors and uncaught synchronous errors
+           * before the application reports readiness.
+           *
+           * The current page has no unrelated third-party scripts.
+           */
+          const startupExecutionFailed = event instanceof ErrorEvent;
+
+          if (entryResourceFailed || startupExecutionFailed) {
+            onFailure();
+          }
+        }
+
+        /*
+         * This timer never declares success or reveals the application.
+         * It only offers feedback and a retry during a long startup.
+         */
+        const slowTimer = setTimeout(() => {
+          if (state !== "loading") return;
+
+          slow = true;
+          renderStatus();
+        }, 15000);
+
+        window.addEventListener("error", onError, true);
+        window.addEventListener("tcl-startup-ready", onReady);
+        window.addEventListener("tcl-startup-error", onFailure);
+
+        document.addEventListener("tcl-startup-markup-ready", renderStatus, {
+          once: true,
+        });
+
+        document.addEventListener(
+          "DOMContentLoaded",
+          () => {
+            const retry = document.getElementById("startup-retry");
+
+            retry?.addEventListener("click", () => {
+              window.location.reload();
+            });
+
+            renderStatus();
+          },
+          { once: true },
+        );
+      })();
+    </script>
+
+    <noscript>
+      <style>
+        #startup-status {
+          display: none;
+        }
+      </style>
+    </noscript>
+  </head>
+
+  <body>
+    <div id="startup-status" class="startup-status">
+      <p id="startup-message" role="status" aria-atomic="true">
+        Starting Text Contrast Lab…
+      </p>
+
+      <button id="startup-retry" type="button" hidden></button>
+    </div>
+
+    <script>
+      document.dispatchEvent(new Event("tcl-startup-markup-ready"));
+    </script>
+
+    <a id="skip-link" class="skip-link" href="#main-content">
+      Skip to main content
+    </a>
+
+    <header class="app-header layout-contained">
+      <div class="app-header__identity">
+        <h1 translate="no">Text Contrast Lab</h1>
+        <p id="app-tagline" class="app-header__tagline"></p>
+      </div>
+
+      <nav
+        id="interface-preferences"
+        class="interface-preferences"
+        aria-label="Interface preferences"
+      >
+        <button id="language-toggle" class="button" type="button">
+          <span translate="no">RU / EN</span>
+        </button>
+
+        <div class="interface-preferences__theme">
+          <button id="theme-toggle" class="button" type="button">
+            <span aria-hidden="true">☀ / ☾</span>
+          </button>
+
+          <span id="theme-mode" class="hint"></span>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content" class="app-main" tabindex="-1">
+      <div class="layout-contained app-notices">
+        <p id="storage-notice" class="notice" role="status" hidden></p>
+
+        <p id="forced-colors-notice" class="notice" hidden></p>
+
+        <p id="draft-notice" class="notice" hidden></p>
+
+        <p
+          id="execution-notice"
+          class="notice notice--error"
+          role="status"
+          hidden
+        ></p>
+
+        <p
+          id="incoming-error"
+          class="notice notice--error"
+          role="status"
+          hidden
+        ></p>
+
+        <section
+          id="incoming-session"
+          class="incoming-session"
+          aria-labelledby="incoming-session-heading"
+          hidden
+        >
+          <h2
+            id="incoming-session-heading"
+            class="incoming-session__heading"
+          ></h2>
+
+          <div class="actions">
+            <button id="return-previous" class="button" type="button"></button>
+
+            <button id="keep-incoming" class="button" type="button"></button>
+          </div>
+        </section>
+      </div>
+
+      <section
+        class="settings-panel layout-contained"
+        aria-labelledby="sample-settings-heading"
+      >
+        <h2 id="sample-settings-heading"></h2>
+
+        <div class="fields sample-kind">
+          <label class="field">
+            <span id="sample-kind-label"></span>
+
+            <select id="sample-kind">
+              <option id="kind-block" value="block"></option>
+              <option id="kind-tag" value="tag"></option>
+              <option id="kind-button" value="button"></option>
+            </select>
+          </label>
+        </div>
+
+        <div class="settings-stack">
+          <tcl-scene-editor id="scene-editor"></tcl-scene-editor>
+
+          <tcl-geometry-editor id="geometry-editor"></tcl-geometry-editor>
+
+          <tcl-text-editor id="text-editor"></tcl-text-editor>
+        </div>
+      </section>
+
+      <section class="experiment-section" aria-labelledby="sample-heading">
+        <div class="layout-contained">
+          <div class="section-heading">
+            <h2 id="sample-heading" tabindex="-1"></h2>
+
+            <div class="actions">
+              <button
+                id="open-experiment"
+                class="button"
+                type="button"
+                aria-haspopup="dialog"
+              ></button>
+
+              <button
+                id="share-experiment"
+                class="button"
+                type="button"
+                aria-haspopup="dialog"
+              ></button>
+            </div>
+
+            <input
+              id="experiment-file"
+              type="file"
+              accept=".json,application/json"
+              hidden
+            />
+          </div>
+
+          <p id="sample-description" class="hint"></p>
+
+          <p
+            id="palette-transfer-notice"
+            class="hint"
+            role="status"
+            aria-atomic="true"
+          ></p>
+
+          <div class="fields">
+            <label class="field">
+              <span id="visible-state-label"></span>
+
+              <select id="visible-state">
+                <option id="view-default" value="default"></option>
+
+                <option id="view-hover" value="hover"></option>
+
+                <option id="view-active" value="active"></option>
+              </select>
+            </label>
+
+            <label class="check">
+              <input
+                id="interactive-states"
+                type="checkbox"
+                aria-describedby="interactive-hint"
+              />
+
+              <span id="interactive-states-label"></span>
+            </label>
+          </div>
+
+          <p id="interactive-hint" class="hint"></p>
+          <p id="transparency-note" class="hint"></p>
+          <p id="execution-note" class="hint"></p>
+        </div>
+
+        <div class="layout-wide">
+          <tcl-experiment-comparison
+            id="experiment-comparison"
+          ></tcl-experiment-comparison>
+        </div>
+      </section>
+
+      <section
+        class="settings-panel layout-contained"
+        aria-labelledby="model-settings-heading"
+      >
+        <h2 id="model-settings-heading"></h2>
+        <p id="model-description" class="hint"></p>
+
+        <tcl-model-editor id="model-editor"></tcl-model-editor>
+
+        <tcl-code-export id="code-export"></tcl-code-export>
+      </section>
+
+      <section
+        class="settings-panel layout-contained"
+        aria-labelledby="palette-settings-heading"
+      >
+        <h2 id="palette-settings-heading"></h2>
+
+        <div id="palette-settings"></div>
+
+        <div id="palette-application"></div>
+      </section>
+
+      <section
+        id="palette-results-section"
+        class="experiment-section"
+        aria-labelledby="palette-results-heading"
+        hidden
+      >
+        <div class="layout-contained">
+          <h2 id="palette-results-heading"></h2>
+        </div>
+
+        <div class="layout-wide">
+          <div id="palette-results"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer layout-contained">
+      <p id="app-scope"></p>
+      <p id="app-author"></p>
+
+      <a href="https://github.com/serjG901/text-contrast-lab"> GitHub </a>
+    </footer>
+
+    <tcl-share-dialog id="share-dialog"></tcl-share-dialog>
+
+    <noscript>
+      <p class="layout-contained notice">
+        Text Contrast Lab requires JavaScript for interactive experiments.
+      </p>
+    </noscript>
+
+    <script id="app-entry" type="module" src="/src/main.ts"></script>
+  </body>
+</html>

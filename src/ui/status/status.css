@@ -1,0 +1,57 @@
+.tcl-status {
+  color: var(--status-neutral-text);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.tcl-status[data-status-tone="neutral"],
+.tcl-status[data-status-tone="loading"] {
+  color: var(--status-neutral-text);
+}
+
+.tcl-status[data-status-tone="success"] {
+  color: var(--status-success-text);
+}
+
+.tcl-status[data-status-tone="warning"] {
+  color: var(--status-warning-text);
+}
+
+.tcl-status[data-status-tone="error"] {
+  color: var(--status-error-text);
+}
+
+.tcl-status__marker {
+  display: inline-block;
+
+  min-inline-size: 1em;
+  margin-inline-end: var(--status-marker-gap);
+
+  font-weight: 700;
+  text-align: center;
+}
+
+.tcl-status__message {
+  min-inline-size: 0;
+}
+
+/*
+ * No animation is required to communicate loading.
+ *
+ * In forced-colors, preserve system foreground colors.
+ * Text and markers continue to identify the status.
+ */
+@media (forced-colors: active) {
+  .tcl-status[data-status-tone] {
+    color: CanvasText;
+  }
+}
+
+/*
+ * Feedback containers may already define a flex gap.
+ * Avoid doubling that gap with the marker's inline margin.
+ */
+.tcl-code-export__feedback > .tcl-status__marker,
+.tcl-share-dialog__feedback > .tcl-status__marker {
+  margin-inline-end: 0;
+}

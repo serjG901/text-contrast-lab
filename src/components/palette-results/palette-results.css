@@ -1,0 +1,168 @@
+.tcl-palette-results {
+  display: grid;
+  gap: var(--field-group-gap, 1rem);
+
+  min-inline-size: 0;
+}
+
+/*
+ * The component already lives inside .layout-wide.
+ * Do not subtract page gutters a second time.
+ */
+.tcl-palette-results__settings {
+  display: grid;
+  gap: var(--field-group-gap, 1rem);
+
+  inline-size: min(var(--page-content-max), 100%);
+  min-inline-size: 0;
+  margin-inline: auto;
+
+  padding: var(--panel-padding);
+}
+
+.tcl-palette-results__settings > p {
+  margin-block: 0;
+}
+
+.tcl-palette-results__controls {
+  align-items: flex-end;
+}
+
+.tcl-palette-results__statistics {
+  font-size: var(--font-size-small, 0.8125rem);
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+
+  overflow-wrap: anywhere;
+}
+
+.tcl-palette-results__viewport {
+  overflow: auto;
+
+  min-inline-size: 0;
+
+  max-block-size: var(--palette-viewport-height, clamp(22rem, 65dvh, 48rem));
+
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+
+  background: var(--surface-page);
+}
+
+.tcl-palette-results__content {
+  inline-size: max-content;
+  min-inline-size: 100%;
+}
+
+.tcl-palette-results__headings {
+  position: sticky;
+  z-index: 2;
+  inset-block-start: 0;
+
+  display: grid;
+  grid-template-columns: var(--palette-columns);
+
+  gap: var(--comparison-column-gap, 1rem);
+  justify-content: center;
+
+  padding: var(--comparison-heading-padding, 0.75rem);
+  padding-block-end: var(--comparison-heading-gap, 1rem);
+
+  /*
+   * Opaque across the complete sticky strip,
+   * including spaces between headings.
+   */
+  background: var(--surface-page);
+  color: var(--text-primary);
+}
+
+.tcl-palette-results__headings > h3 {
+  min-inline-size: 0;
+  margin: 0;
+
+  padding: var(--comparison-heading-padding, 0.75rem);
+
+  background: var(--surface-panel);
+  color: var(--text-primary);
+
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.tcl-palette-results__rows {
+  display: grid;
+  gap: var(--field-group-gap, 1rem);
+
+  padding: var(--comparison-heading-padding, 0.75rem);
+  padding-block-start: 0;
+}
+
+.tcl-palette-results__empty {
+  inline-size: min(var(--page-content-max), 100%);
+
+  margin-block: 0;
+  margin-inline: auto;
+
+  text-align: center;
+}
+
+.tcl-palette-results__navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: var(--control-group-gap, 0.75rem);
+
+  min-inline-size: 0;
+
+  text-align: center;
+}
+
+.tcl-palette-results__navigation > span {
+  min-inline-size: 0;
+
+  font-size: var(--font-size-small, 0.8125rem);
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+
+  overflow-wrap: anywhere;
+}
+
+.tcl-palette-results [hidden] {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  /*
+   * Viewing controls do not have a separate panel surface.
+   * Native controls retain their own functional boundaries.
+   */
+
+  .tcl-palette-results__headings {
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .tcl-palette-results__headings > h3 {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}
+
+.tcl-palette-results__height-error {
+  min-block-size: 1.6em;
+
+  color: var(--text-error);
+
+  font-size: var(--font-size-small, 0.8125rem);
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+@media (forced-colors: active) {
+  .tcl-palette-results__height-error {
+    color: CanvasText;
+  }
+}

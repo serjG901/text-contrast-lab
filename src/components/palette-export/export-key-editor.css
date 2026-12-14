@@ -1,0 +1,69 @@
+.tcl-export-keys {
+  min-inline-size: 0;
+}
+
+.tcl-export-keys > summary {
+  font-weight: 600;
+}
+
+.tcl-export-keys__list {
+  display: grid;
+  gap: var(--field-group-gap, 1rem);
+}
+
+.tcl-export-keys__row {
+  min-inline-size: 0;
+
+  padding-block: var(--field-group-gap, 1rem);
+  border-block-end: 1px solid var(--control-border);
+}
+
+.tcl-export-keys__row > p {
+  margin-block: 0 var(--field-gap, 0.5rem);
+
+  font-size: var(--font-size-small, 0.8125rem);
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+.tcl-export-keys__path code {
+  font-size: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.tcl-export-keys__row > .fields {
+  align-items: flex-end;
+}
+
+.tcl-export-keys__row input {
+  max-inline-size: 100%;
+}
+
+.tcl-export-keys__error {
+  color: var(--text-error);
+}
+
+.tcl-export-keys__navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: var(--control-group-gap, 0.75rem);
+  margin-block-start: var(--field-group-gap, 1rem);
+
+  font-size: var(--font-size-small, 0.8125rem);
+  line-height: 1.6;
+}
+
+.tcl-export-keys [hidden] {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  .tcl-export-keys__error {
+    color: CanvasText;
+  }
+}

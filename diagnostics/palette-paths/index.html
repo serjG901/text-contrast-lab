@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Text Contrast Lab — проверка путей палитры</title>
+
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: system-ui, sans-serif;
+        line-height: 1.6;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        max-inline-size: 80rem;
+        margin-inline: auto;
+        padding: 1rem;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      button {
+        padding: 0.4rem 0.75rem;
+      }
+
+      input {
+        inline-size: 12rem;
+      }
+
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        gap: 1rem;
+      }
+
+      label {
+        display: grid;
+        gap: 0.25rem;
+      }
+
+      #status {
+        min-block-size: 3.2em;
+      }
+
+      #status[data-tone="error"] {
+        color: light-dark(#a01515, #ffb4ab);
+      }
+
+      #status[data-tone="warning"] {
+        color: light-dark(#755000, #ffd180);
+      }
+
+      pre {
+        overflow: auto;
+        max-block-size: 65vh;
+        padding: 1rem;
+        border: 1px solid currentColor;
+        font-size: 0.8125rem;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      @media (forced-colors: active) {
+        #status[data-tone] {
+          color: CanvasText;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Проверка путей палитры</h1>
+
+    <p>
+      Внутренний диагностический стенд: пакетный CSS, одиночный CSS, независимый
+      JS-reference и аналитические опорные случаи. Основное приложение не
+      изменяется.
+    </p>
+
+    <div class="controls">
+      <label>
+        <span>Допуск координат sRGB</span>
+        <input
+          id="tolerance"
+          type="number"
+          min="0"
+          max="1"
+          step="any"
+          value="0.00001"
+          required
+        />
+      </label>
+
+      <button id="run" type="button">Запустить</button>
+      <button id="cancel" type="button" disabled>Отменить</button>
+      <button id="download" type="button" disabled>Скачать полный JSON</button>
+    </div>
+
+    <p>
+      Допуск явно записывается в отчёт. Он не меняет порог модели. Различия
+      ветви и состояния выбора текста не допускаются независимо от численного
+      допуска.
+    </p>
+
+    <p id="status" role="status" aria-atomic="true"></p>
+
+    <h2>Сводка последнего завершённого запуска</h2>
+
+    <p>
+      Отмена или ошибка нового запуска сохраняют предыдущий отчёт. Недоступное
+      выполнение не считается совпадением.
+    </p>
+
+    <pre id="summary" tabindex="0" translate="no">Отчёта пока нет.</pre>
+
+    <p>
+      Стенд не проверяет физические пиксели, настоящее наложение прозрачных
+      слоёв и самостоятельный CSS-экспорт. Время запуска не является отдельным
+      замером производительности batch.
+    </p>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

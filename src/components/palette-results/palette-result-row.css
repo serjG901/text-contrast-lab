@@ -1,0 +1,141 @@
+.tcl-palette-result-row {
+  min-inline-size: 0;
+}
+
+.tcl-palette-result-row__scenes,
+.tcl-palette-result-row__information-row {
+  display: grid;
+
+  grid-template-columns: var(--palette-columns, repeat(2, 320px));
+
+  gap: var(--comparison-column-gap, 1rem);
+  justify-content: center;
+}
+
+.tcl-palette-result-row__scenes {
+  align-items: stretch;
+}
+
+/*
+ * Compact presentation is local to palette results.
+ *
+ * It changes the scene's minimum empty space, not the sample's
+ * font size, padding, radius or configured component geometry.
+ * Content is always allowed to increase the row height.
+ */
+.tcl-palette-result-row__scenes .tcl-experiment-sample {
+  --scene-min-height: 6rem;
+}
+
+.tcl-palette-result-row__information-row {
+  padding-block-start: var(--comparison-information-gap, 0.75rem);
+}
+
+.tcl-palette-result-row__cell {
+  min-inline-size: 0;
+
+  background: var(--surface-panel);
+  color: var(--text-primary);
+}
+
+.tcl-palette-result-row__information {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 0.35rem;
+
+  min-inline-size: 0;
+
+  padding: var(--comparison-information-padding, 0.75rem);
+
+  font-size: var(--font-size-small, 0.8125rem);
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+
+  overflow-wrap: anywhere;
+}
+
+.tcl-palette-result-row__information code {
+  display: block;
+  max-inline-size: 100%;
+
+  font-size: inherit;
+
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.tcl-palette-result-row__information [data-below="true"],
+.tcl-palette-result-row__error {
+  color: var(--text-error);
+}
+
+.tcl-palette-result-row__policy {
+  color: var(--text-secondary);
+}
+
+.tcl-palette-result-row__error {
+  margin: 0;
+}
+
+.tcl-palette-result-row__identity {
+  display: grid;
+  gap: var(--space-1, 0.25rem);
+
+  min-inline-size: 0;
+
+  padding: var(--comparison-information-padding, 0.75rem);
+
+  background: var(--surface-panel);
+  color: var(--text-secondary);
+
+  font-size: var(--font-size-small, 0.8125rem);
+  line-height: 1.6;
+  text-align: center;
+
+  overflow-wrap: anywhere;
+}
+
+.tcl-palette-result-row__name {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.tcl-palette-result-row__identity code {
+  font-size: inherit;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.tcl-palette-result-row__summary {
+  margin: 0;
+
+  color: var(--text-secondary);
+
+  font-size: inherit;
+  line-height: inherit;
+}
+
+@media (forced-colors: active) {
+  .tcl-palette-result-row__cell,
+  .tcl-palette-result-row__identity {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+
+  .tcl-palette-result-row__information [data-below="true"],
+  .tcl-palette-result-row__error {
+    color: CanvasText;
+  }
+}
+
+.tcl-palette-result-row__actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: var(--control-group-gap, 0.75rem);
+}
